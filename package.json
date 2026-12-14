@@ -1,0 +1,39 @@
+{
+  "name": "rg-capital-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --experimental-strip-types --test tests/unit/*.test.ts",
+    "test:a11y": "node tests/a11y/run-axe.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test:unit && npm run build",
+    "test:interactions": "node tests/a11y/interactions.mjs",
+    "test:email": "node tests/integration/enquiry-email.mjs"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "5.9.1",
+    "lucide-react": "1.55.0",
+    "next": "16.4.0",
+    "nodemailer": "^10.1.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-hook-form": "7.90.0",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.0",
+    "playwright": "1.56.1",
+    "smtp-server": "^3.19.22",
+    "typescript": "5.9.3"
+  },
+  "type": "module"
+}

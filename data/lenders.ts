@@ -1,0 +1,45 @@
+import type { Lender } from "@/types/content";
+
+/**
+ * Banks and NBFCs shown in the homepage logo strip.
+ *
+ * IMPORTANT: bank names and logos are registered trademarks. Before the site
+ * goes live, keep only lenders the business has an active arrangement with,
+ * and get each lender's written permission (and its official logo files) to
+ * display its brand. Until then `lendersConfirmed` stays false and the strip
+ * shows a visible "for review" note.
+ *
+ * To use an official logo: put the file in `public/images/lenders/` (SVG or
+ * a transparent PNG about 160 × 48 px) and set `logo` to its path. Without a
+ * `logo`, a neutral text wordmark is shown.
+ */
+export const lendersConfirmed = false;
+
+export const lenders: Lender[] = [
+  { name: "HDFC Bank", wordmark: "HDFC Bank", kind: "bank", logo: "/images/lenders/hdfc-bank.png" },
+  { name: "State Bank of India", wordmark: "SBI", kind: "bank", logo: "/images/lenders/sbi.png" },
+  { name: "Axis Bank", wordmark: "Axis Bank", kind: "bank", logo: "/images/lenders/axis-bank.png" },
+  { name: "ICICI Bank", wordmark: "ICICI Bank", kind: "bank", logo: "/images/lenders/icici-bank.png" },
+  { name: "Kotak Mahindra Bank", wordmark: "Kotak", kind: "bank", logo: "/images/lenders/kotak.png" },
+  { name: "Bank of Baroda", wordmark: "Bank of Baroda", kind: "bank" },
+  { name: "Punjab National Bank", wordmark: "PNB", kind: "bank", logo: "/images/lenders/pnb.png" },
+  { name: "Union Bank of India", wordmark: "Union Bank", kind: "bank" },
+  { name: "IDFC FIRST Bank", wordmark: "IDFC FIRST", kind: "bank" },
+  { name: "IndusInd Bank", wordmark: "IndusInd", kind: "bank" },
+  { name: "Yes Bank", wordmark: "YES Bank", kind: "bank" },
+  { name: "Bajaj Finance", wordmark: "Bajaj Finance", kind: "nbfc" },
+  { name: "Tata Capital", wordmark: "Tata Capital", kind: "nbfc" },
+  { name: "Aditya Birla Capital", wordmark: "Aditya Birla Capital", kind: "nbfc" },
+  { name: "L&T Finance", wordmark: "L&T Finance", kind: "nbfc" },
+  { name: "Piramal Finance", wordmark: "Piramal Finance", kind: "nbfc" },
+  { name: "Poonawalla Fincorp", wordmark: "Poonawalla", kind: "nbfc" },
+  { name: "Hero FinCorp", wordmark: "Hero FinCorp", kind: "nbfc" },
+];
+
+export const lendersContent = {
+  eyebrow: "Banks and NBFCs",
+  heading: "Options from leading banks and NBFCs",
+  intro: "We help you understand and approach suitable lenders. The lender makes every credit decision.",
+  reviewNote:
+    "For review only. Lender names and logos are trademarks of their owners and will stay on the live site only after each lender's partnership and written logo permission are confirmed.",
+};
