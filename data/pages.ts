@@ -21,7 +21,7 @@ export const heroSlides: HeroSlide[] = [
       { icon: "scale", label: "Loan categories compared" },
     ],
     image: {
-      src: "/images/photos/hero-planning.jpg",
+      src: "/images/photos/main-banner.png",
       alt: "A young professional smiling at her desk beside a laptop",
       width: 1080,
       height: 960,
@@ -43,7 +43,7 @@ export const heroSlides: HeroSlide[] = [
       { icon: "info", label: "Eligibility explained" },
     ],
     image: {
-      src: "/images/photos/hero-home-loan.jpg",
+      src: "/images/photos/home-loan.png",
       alt: "A couple sitting among moving boxes in their new home, holding up the keys beside a small model house",
       width: 1080,
       height: 960,
@@ -65,7 +65,7 @@ export const heroSlides: HeroSlide[] = [
       { icon: "compass", label: "Guidance on next steps" },
     ],
     image: {
-      src: "/images/photos/hero-business.jpg",
+      src: "/images/photos/business-loan-discussion.png",
       alt: "A tailor at work on a sewing machine in his shop",
       width: 1080,
       height: 960,
