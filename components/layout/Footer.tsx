@@ -54,7 +54,7 @@ export async function Footer() {
               <div><dt>Office</dt><dd><ContactValue value={contact.address} /></dd></div>
             </dl>
           </section>
-          <section aria-labelledby="footer-grievance">
+          {/* <section aria-labelledby="footer-grievance">
             <h2 id="footer-grievance" className="site-footer__heading">Grievance officer</h2>
             <dl className="site-footer__dl">
               <div><dt>Name</dt><dd><ContactValue value={grievanceOfficer.name} /></dd></div>
@@ -63,7 +63,7 @@ export async function Footer() {
             <p className="site-footer__small">
               <Link href="/grievance-redressal">How to raise a complaint</Link>
             </p>
-          </section>
+          </section> */}
           <section aria-labelledby="footer-company">
             <h2 id="footer-company" className="site-footer__heading">Company details</h2>
             <dl className="site-footer__dl">

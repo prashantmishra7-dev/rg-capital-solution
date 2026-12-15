@@ -60,7 +60,8 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").re
 
 export const siteConfig: SiteConfig = {
   name: "RG Capital Solution",
-  wordmark: { primary: "RG Capital", secondary: "Solution" },
+  // The RG monogram already shows "RG", so the text beside it reads "Capital Solution".
+  wordmark: { primary: "Capital", secondary: "Solution" },
   tagline: "Loan options, explained clearly.",
   description:
     "RG Capital Solution is an India-focused loan marketplace that helps you explore loan categories, understand eligibility and documentation, and connect with relevant lending partners. We are not a bank or NBFC.",

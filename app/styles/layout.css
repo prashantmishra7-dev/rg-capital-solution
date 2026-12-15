@@ -145,32 +145,27 @@
 .logo:hover {
   color: var(--color-navy);
 }
-.logo__tile {
-  color: var(--color-navy);
+.logo__mark {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 52px;
+  overflow: visible;
 }
 .logo__text {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.3em;
-  font-size: 1.1875rem;
-  letter-spacing: -0.02em;
-}
-.logo__primary {
+  flex-direction: column;
+  font-size: 1.125rem;
   font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
 }
 .logo__secondary {
-  font-weight: 500;
-  color: var(--color-teal-strong);
+  color: inherit;
 }
 .logo--on-dark,
 .logo--on-dark:hover {
   color: var(--color-on-navy);
-}
-.logo--on-dark .logo__tile {
-  color: var(--color-navy-700);
-}
-.logo--on-dark .logo__secondary {
-  color: #7ee0d1;
 }
 
 .site-nav {
@@ -482,22 +477,16 @@
     gap: var(--space-3);
   }
   .logo__text {
-    font-size: 1.0625rem;
+    font-size: 1rem;
   }
   .logo__mark {
-    width: 28px;
-    height: 28px;
+    height: 38px;
   }
 }
 .logo {
   min-width: 0;
 }
 @media (max-width: 26rem) {
-  .logo__text {
-    flex-wrap: wrap;
-    row-gap: 0;
-    line-height: 1.15;
-  }
   .menu-toggle {
     padding-inline: var(--space-2);
   }

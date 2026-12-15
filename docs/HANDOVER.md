@@ -100,22 +100,27 @@ All of it is switched off when the visitor's device is set to reduce motion (Win
 
 **Colours:** `siteConfig.colors` in `config/site.ts`. They are injected as CSS custom properties on `<html>`, so changing them restyles the site. Re-run `npm run test:unit` and update the pairs in `tests/unit/contrast.test.ts` if you change text or background colours.
 
-**Logo:** `components/layout/Logo.tsx` renders the RG Capital Solution logo: an "RG" monogram on a rounded navy tile with a rising teal step line, plus the wordmark ("RG Capital" + "Solution") from `siteConfig.wordmark`. The tile takes its colour from CSS (`.logo__tile`), so it adapts on the dark footer. The same mark is in `app/icon.svg` (favicon) and `app/opengraph-image.tsx` (social image); if the mark changes, update all three. Keep the `aria-label`.
+**Logo:** the owner's RG Capital Solution logo, traced from the owner's artwork and recoloured to the site palette (navy letters, teal gradient swoosh and growth bars): an "RG" monogram with a handshake in the R. The name beside it reads "Capital Solution" (the monogram already shows RG), with the tagline "Your Financial Growth Partner". Brand files are in `public/brand/`: `rg-capital-logo.svg` (full logo, transparent), `rg-capital-logo-dark.svg` (on navy), `rg-capital-mark.svg` / `rg-capital-mark-dark.svg` (monogram only, used by the header and footer through `components/layout/Logo.tsx`) and `rg-capital-icon.svg` (favicon, also `app/icon.svg`). The social image embeds `rg-capital-logo-dark.svg`. Text in the SVG files is outlined, so they need no font. Keep the `aria-label`.
 
 **Font:** Manrope (SIL Open Font License, licence in `app/fonts/`), self-hosted with `next/font/local`, so builds need no network access.
 
-**Images:** all visuals in `public/images/` are **original placeholder illustrations** created for this project. They are safe to use, but the brief calls for licensed photography of Indian customers and businesses. Each image entry in the data has a `credit` field describing the intended photograph. To replace one, add the new file (WebP/AVIF/JPEG, at least 1440px wide for banners), update `src`, `width`, `height` and `alt` in the data. Carousel images are best at 1040 x 925 px or larger, in the same 9:8 shape; keep the important subject away from the edges. Loan card illustrations come from `illustration` in `data/loans.ts` and are cropped to a wide strip, so keep the subject centred. `next/image` handles responsive sizes and formats, and fixed dimensions prevent layout shift.
+**Images:** the homepage carousel and the nine loan page banners use **real photographs from Unsplash** in `public/images/photos/`, free for commercial use under the [Unsplash License](https://unsplash.com/license) (no attribution required; the photographer and source page are recorded in each image's `credit` field). Do not sell the photos unaltered or use them to imply that a pictured person endorses the business. Everything else in `public/images/` (loan card illustrations, About Us, blog) is an **original placeholder illustration** made for this project. To replace an image, add the new file (WebP/AVIF/JPEG, at least 1040px wide), then update `src`, `width`, `height` and `alt` in the data. Carousel photos are 1080 x 960 px (9:8); loan banner photos are 1040 x 845 px (16:13); keep the subject away from the edges. Loan card illustrations come from `illustration` in `data/loans.ts`. `next/image` handles responsive sizes and formats, and fixed dimensions prevent layout shift.
 
-| Slot | File | Intended photography |
+| Slot | File | Photo |
 | --- | --- | --- |
-| Carousel slide 1 | `banners/home-hero.svg` | Indian professional or family planning finances at home |
-| Carousel slide 2 | `banners/home-loan-slide.svg` | Indian family outside their new home |
-| Carousel slide 3 | `banners/business-slide.svg` | Business owner in their shop or workshop |
-| Personal loan | `loans/personal-loan.svg` | Salaried professional reviewing a budget |
-| Home loan | `loans/home-loan.svg` | Indian family outside their home |
-| Business loan | `loans/business-loan.svg` | Business owner in their shop or workshop |
-| Loan against property | `loans/loan-against-property.svg` | Property owner reviewing documents |
-| About Us | `about/about-banner.svg` | Team or customer conversation |
+| Carousel slide 1 | `photos/hero-planning.jpg` | Young professional at her desk |
+| Carousel slide 2 | `photos/hero-home-loan.jpg` | Couple with keys among moving boxes |
+| Carousel slide 3 | `photos/hero-business.jpg` | Tailor at work in his shop |
+| Personal loan | `photos/personal-loan.jpg` | Hand holding 500-rupee notes |
+| Home loan | `photos/home-loan.jpg` | Couple moving in, holding up the keys |
+| Business loan | `photos/business-loan.jpg` | Business owner at his office desk |
+| Loan against property | `photos/loan-against-property.jpg` | Handshake over a model house and keys |
+| Purchase of commercial property | `photos/commercial-property-purchase.jpg` | Modern commercial building |
+| Project funding | `photos/project-funding.jpg` | Engineers reviewing project plans |
+| Car loan | `photos/car-loan.jpg` | New cars in a showroom |
+| Overdraft / cash credit | `photos/overdraft-cash-credit.jpg` | Shop owner taking a payment |
+| Machinery loan | `photos/machinery-loan.jpg` | Welder in an industrial workshop |
+| About Us | `about/about-banner.svg` | Illustration (replace with a team or customer photo) |
 | Blog | `blog/*.svg` | Topic illustrations (can remain illustrations) |
 
 **Page metadata:** each page calls `buildMetadata()` from `lib/seo.ts` with a `SeoMeta` object; loan and blog SEO lives in their data entries. The domain comes from `NEXT_PUBLIC_SITE_URL`.
@@ -169,7 +174,7 @@ The brand is **RG Capital Solution**. The name, domain and trademark availabilit
 - [ ] Confirm launch loan categories in `data/loans.ts`
 - [ ] Confirm the company's regulatory position (DSA/LSP arrangements with each regulated entity under RBI directions, including the Digital Lending Directions, 2025 if any lending function is performed digitally) and publish the details and partner names the arrangements require
 - [ ] Legal review of the four legal pages, including DPDP Act obligations
-- [ ] Replace placeholder illustrations with licensed photography (with model releases)
+- [ ] Replace the remaining placeholder illustrations (loan cards, About Us, blog) with photography if wanted; banners already use Unsplash photos
 - [ ] Set the real company inbox (`ENQUIRY_TO_EMAIL` or `enquiryInbox`), `ENQUIRY_FROM_EMAIL` and SMTP settings on production; send a test enquiry from the live site
 - [ ] Configure SPF/DKIM for the sender domain so enquiry emails are not marked as spam
 - [ ] Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ALLOW_INDEXING=true` on production only
