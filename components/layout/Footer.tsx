@@ -17,7 +17,7 @@ export async function Footer() {
       ? { ...col, links: [...loans.map((l) => ({ label: l.name, href: `/loans/${l.slug}` })), { label: "All loan categories", href: "/loans" }] }
       : col,
   );
-  const { contact, grievanceOfficer } = siteConfig;
+  // const { contact, grievanceOfficer } = siteConfig;
   const year = new Date().getFullYear();
 
   return (
@@ -45,7 +45,7 @@ export async function Footer() {
           </nav>
         </div>
 
-        <div className="site-footer__info">
+        {/* <div className="site-footer__info">
           <section aria-labelledby="footer-contact">
             <h2 id="footer-contact" className="site-footer__heading">Contact</h2>
             <dl className="site-footer__dl">
@@ -84,7 +84,7 @@ export async function Footer() {
               ))}
             </dl>
           </section>
-        </div>
+        </div> */}
 
         <div className="site-footer__bottom">
           <p>© {year} {siteConfig.legalEntityName ?? siteConfig.name}. All rights reserved.</p>
