@@ -40,16 +40,17 @@ export interface SiteConfig {
   enquiryInbox: string;
   contact: {
     email: string | null;
-    phone: string [];
+    /** Add one or more numbers. Each shows as its own tap-to-call link. */
+    phones: string[];
     address: string | null;
     hours: string | null;
   };
-  // grievanceOfficer: {
-  //   name: string | null;
-  //   email: string | null;
-  //   phone: string | null;
-  //   address: string | null;
-  // };
+  grievanceOfficer: {
+    name: string | null;
+    email: string | null;
+    phone: string | null;
+    address: string | null;
+  };
   /** Only add profiles that exist and are maintained. */
   socialProfiles: { label: string; href: string }[];
   colors: BrandColors;
@@ -71,14 +72,14 @@ export const siteConfig: SiteConfig = {
     "RG Capital Solution is a loan marketplace and direct selling agent (DSA). We are not a bank or a non-banking financial company (NBFC) and we do not lend money. Loan approval, interest rates, fees and terms are decided solely by the relevant lending institution.",
   legalEntityName: "RG Capital Solution",
   registrations: [
-    // { label: "Company Identification Number (CIN)", value: null },
-    // { label: "GSTIN", value: null },
+    { label: "Company Identification Number (CIN)", value: null },
+    { label: "GSTIN", value: null },
   ],
   // Dummy address until the company email is confirmed. example.com never receives mail.
   enquiryInbox: "rahul-ghosh@rgcapitalsolution.com",
   contact: {
-    email: "rahul-ghosh@rgcapitalsolution.com",
-    phone: ["+91 8761979025", "+91 9101111908"],
+  email: "rahul-ghosh@rgcapitalsolution.com",
+    phones: ["+91 8761979025", "+91 9101111908"],
     address: "116-A, 1st Floor Duttani Prism IT Park, Behind Unity Mall Known as Duttani Mall. Vasai West- 401207",
     hours: "10 AM to 7PM",
   },

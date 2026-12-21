@@ -50,11 +50,22 @@ export async function Footer() {
             <h2 id="footer-contact" className="site-footer__heading">Contact</h2>
             <dl className="site-footer__dl">
               <div><dt>Email</dt><dd><ContactValue value={contact.email} href={contact.email ? `mailto:${contact.email}` : undefined} /></dd></div>
-              <div><dt>Phone</dt><dd>{contact.phone.length ? contact.phone.map((p) => (<div key={p}><a href={`tel:${p.replace(/\s/g, "")}`}>{p}</a></div>)) : <ContactValue value={null} />}</dd></div>
+              <div>
+                <dt>Phone</dt>
+                <dd>
+                  {contact.phones.length > 0
+                    ? contact.phones.map((p) => (
+                        <span key={p} style={{ display: "block" }}>
+                          <a href={`tel:${p.replace(/\s/g, "")}`}>{p}</a>
+                        </span>
+                      ))
+                    : <Placeholder />}
+                </dd>
+              </div>
               <div><dt>Office</dt><dd><ContactValue value={contact.address} /></dd></div>
             </dl>
           </section>
-          {/* <section aria-labelledby="footer-grievance">
+          <section aria-labelledby="footer-grievance">
             <h2 id="footer-grievance" className="site-footer__heading">Grievance officer</h2>
             <dl className="site-footer__dl">
               <div><dt>Name</dt><dd><ContactValue value={grievanceOfficer.name} /></dd></div>
@@ -63,7 +74,7 @@ export async function Footer() {
             <p className="site-footer__small">
               <Link href="/grievance-redressal">How to raise a complaint</Link>
             </p>
-          </section> */}
+          </section>
           <section aria-labelledby="footer-company">
             <h2 id="footer-company" className="site-footer__heading">Company details</h2>
             <dl className="site-footer__dl">

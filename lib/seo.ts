@@ -32,7 +32,7 @@ const orgId = `${siteConfig.url}/#organization`;
 export function organizationJsonLd(): JsonLd {
   const { contact } = siteConfig;
   const contactPoint =
-    contact.email || contact.phone
+    contact.email || contact.phones.length > 0
       ? [
           {
             "@type": "ContactPoint",
@@ -40,7 +40,7 @@ export function organizationJsonLd(): JsonLd {
             areaServed: "IN",
             availableLanguage: ["en"],
             ...(contact.email ? { email: contact.email } : {}),
-           ...(contact.phone.length ? { telephone: contact.phone[0] } : {}),
+            ...(contact.phones.length > 0 ? { telephone: contact.phones } : {}),
           },
         ]
       : undefined;
