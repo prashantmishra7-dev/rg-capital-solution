@@ -45,12 +45,12 @@ export interface SiteConfig {
     address: string | null;
     hours: string | null;
   };
-  grievanceOfficer: {
-    name: string | null;
-    email: string | null;
-    phone: string | null;
-    address: string | null;
-  };
+  // grievanceOfficer: {
+  //   name: string | null;
+  //   email: string | null;
+  //   phone: string | null;
+  //   address: string | null;
+  // };
   /** Only add profiles that exist and are maintained. */
   socialProfiles: { label: string; href: string }[];
   colors: BrandColors;
