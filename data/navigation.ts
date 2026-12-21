@@ -56,7 +56,7 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: "About Us", href: "/about-us" },
       { label: "Contact Us", href: "/contact-us" },
-      { label: "Grievance Redressal", href: "/grievance-redressal" },
+      // { label: "Grievance Redressal", href: "/grievance-redressal" },
     ],
   },
   {

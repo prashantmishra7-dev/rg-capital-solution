@@ -17,7 +17,7 @@ export async function Footer() {
       ? { ...col, links: [...loans.map((l) => ({ label: l.name, href: `/loans/${l.slug}` })), { label: "All loan categories", href: "/loans" }] }
       : col,
   );
-  const { contact, grievanceOfficer } = siteConfig;
+  const { contact } = siteConfig;
   const year = new Date().getFullYear();
 
   return (
@@ -65,11 +65,12 @@ export async function Footer() {
               <div><dt>Office</dt><dd><ContactValue value={contact.address} /></dd></div>
             </dl>
           </section>
-          {/* <section aria-labelledby="footer-grievance">
+          {/* Grievance officer box hidden. Remove these comment marks to show it again.
+          <section aria-labelledby="footer-grievance">
             <h2 id="footer-grievance" className="site-footer__heading">Grievance officer</h2>
             <dl className="site-footer__dl">
-              <div><dt>Name</dt><dd><ContactValue value={grievanceOfficer.name} /></dd></div>
-              <div><dt>Email</dt><dd><ContactValue value={grievanceOfficer.email} href={grievanceOfficer.email ? `mailto:${grievanceOfficer.email}` : undefined} /></dd></div>
+              <div><dt>Name</dt><dd><ContactValue value={siteConfig.grievanceOfficer.name} /></dd></div>
+              <div><dt>Email</dt><dd><ContactValue value={siteConfig.grievanceOfficer.email} href={siteConfig.grievanceOfficer.email ? `mailto:${siteConfig.grievanceOfficer.email}` : undefined} /></dd></div>
             </dl>
             <p className="site-footer__small">
               <Link href="/grievance-redressal">How to raise a complaint</Link>
