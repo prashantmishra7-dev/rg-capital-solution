@@ -156,6 +156,7 @@ export function HeroCarousel({ slides, title }: { slides: HeroSlide[]; title: st
                       height={s.image.height}
                       priority={i === 0}
                       loading={i === 0 ? undefined : "eager"}
+                      fetchPriority={i === 0 ? undefined : "low"}
                       sizes="(min-width: 64rem) 520px, 90vw"
                       className="hero-slide__image"
                     />

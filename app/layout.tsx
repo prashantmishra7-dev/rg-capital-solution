@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { QuickContact } from "@/components/layout/QuickContact";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 import { ScrollChrome } from "@/components/motion/ScrollChrome";
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        <QuickContact />
         <ScrollChrome />
         <RevealOnScroll />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />

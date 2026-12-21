@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Contact Us: Make a Loan Enquiry",
   description:
-    "Contact RG Capital Solution about personal, business, home, property, car, machinery, project funding or OD/CC loan options. An enquiry is not a loan application and carries no obligation.",
+    "Contact RG Capital Solution about personal, business, home, property or other loan options. An enquiry is not a loan application and carries no obligation.",
   path: "/contact-us",
 });
 

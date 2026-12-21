@@ -1,3 +1,4 @@
+import { lendersContent } from "@/data/lenders";
 import type { LegalPage } from "@/types/content";
 
 /**
@@ -13,7 +14,7 @@ export const legalPages: LegalPage[] = [
     slug: "privacy-policy",
     title: "Privacy Policy",
     intro:
-      "This policy explains what personal information we collect through this website, why we collect it, and the choices you have. It is a template pending legal review.",
+      "This policy explains what personal information we collect through this website, why we collect it, and the choices you have.",
     lastUpdated: LAST_UPDATED,
     seo: {
       title: "Privacy Policy",
@@ -25,7 +26,7 @@ export const legalPages: LegalPage[] = [
         id: "who-we-are",
         heading: "Who we are",
         paragraphs: [
-          "This website is operated by [legal entity name to be confirmed], a loan marketplace and direct selling agent. We are not a bank or a non-banking financial company.",
+          "This website is operated by RG Capital Solution, a loan marketplace and direct selling agent. We are not a bank or a non-banking financial company.",
         ],
       },
       {
@@ -45,21 +46,24 @@ export const legalPages: LegalPage[] = [
         id: "how-we-use",
         heading: "How we use your information",
         paragraphs: [
-          "We use your information to respond to your enquiry and, with your consent, to introduce your enquiry to a relevant lending partner. [Describe any other purposes, the lawful basis and consent mechanism under the Digital Personal Data Protection Act, 2023 and its rules, after legal review.]",
+          "We use your information to respond to your enquiry and, with your consent, to introduce your enquiry to a relevant lending partner.",
+          // To complete after legal review: [Describe any other purposes, the lawful basis and consent mechanism under the Digital Personal Data Protection Act, 2023 and its rules, after legal review.]
         ],
       },
       {
         id: "sharing",
         heading: "Sharing with lending partners",
         paragraphs: [
-          "We share your information with a lending partner only to progress an enquiry you have asked us to progress. [List categories of recipients and partner names once confirmed.]",
+          "We share your information with a lending partner only to progress an enquiry you have asked us to progress.",
+          // To complete after legal review: [List categories of recipients and partner names once confirmed.]
         ],
       },
-      {
-        id: "retention",
-        heading: "Retention",
-        paragraphs: ["[State how long enquiry data is kept and how it is deleted.]"],
-      },
+      // Hidden until the text is written.
+      // {
+      //   id: "retention",
+      //   heading: "Retention",
+      //   paragraphs: ["[State how long enquiry data is kept and how it is deleted.]"],
+      // },
       {
         id: "cookies",
         heading: "Cookies and analytics",
@@ -71,7 +75,8 @@ export const legalPages: LegalPage[] = [
         id: "your-rights",
         heading: "Your rights",
         paragraphs: [
-          "You may ask to access, correct or erase your personal data, or withdraw consent, by contacting us. [Add the contact details of the grievance officer or data protection contact.]",
+          "You may ask to access, correct or erase your personal data, or withdraw consent, by contacting us.",
+          // To complete after legal review: [Add the contact details of the grievance officer or data protection contact.]
         ],
       },
     ],
@@ -79,7 +84,7 @@ export const legalPages: LegalPage[] = [
   {
     slug: "terms-and-conditions",
     title: "Terms and Conditions",
-    intro: "These terms govern your use of this website. They are a template pending legal review.",
+    intro: "These terms govern your use of this website.",
     lastUpdated: LAST_UPDATED,
     seo: {
       title: "Terms and Conditions",
@@ -113,15 +118,17 @@ export const legalPages: LegalPage[] = [
         heading: "Acceptable use",
         paragraphs: ["You agree not to misuse this website, submit false information, or attempt to interfere with its operation."],
       },
-      {
-        id: "liability",
-        heading: "Limitation of liability",
-        paragraphs: ["[To be drafted by legal counsel.]"],
-      },
+      // Hidden until the text is written.
+      // {
+      //   id: "liability",
+      //   heading: "Limitation of liability",
+      //   paragraphs: ["[To be drafted by legal counsel.]"],
+      // },
       {
         id: "governing-law",
         heading: "Governing law",
-        paragraphs: ["These terms are governed by the laws of India. [Confirm jurisdiction.]"],
+        // To complete after legal review: [Confirm jurisdiction.]
+        paragraphs: ["These terms are governed by the laws of India."],
       },
     ],
   },
@@ -142,6 +149,11 @@ export const legalPages: LegalPage[] = [
         paragraphs: [
           "RG Capital Solution is a loan marketplace and direct selling agent. It is not a bank or a non-banking financial company and does not lend money or take credit decisions.",
         ],
+      },
+      {
+        id: "lender-names-and-logos",
+        heading: "Lender names and logos",
+        paragraphs: [lendersContent.trademarkNotice],
       },
       {
         id: "lender-decides",
@@ -188,7 +200,7 @@ export const legalPages: LegalPage[] = [
         id: "how-to-complain",
         heading: "How to raise a complaint with us",
         paragraphs: [
-          "Contact our grievance officer using the details below, with your name, contact details and a description of the issue. [Confirm acknowledgement and resolution timelines.]",
+          "Contact us using the details on our Contact Us page, with your name, contact details and a description of the issue.",
         ],
       },
       {

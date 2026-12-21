@@ -6,7 +6,7 @@ import { blogRepository } from "@/lib/content/blog";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Resources: Guides to EMI, Eligibility and Loan Documents",
+  title: "Loan Guides: EMI and Eligibility",
   description:
     "Plain-language guides on EMI planning, loan eligibility, credit reports, loan documents and responsible borrowing in India.",
   path: "/blog",

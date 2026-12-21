@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   ...buildMetadata({
     title: `${siteConfig.name}: Loan Options Explained Clearly`,
     description:
-      "Explore personal, business, home, property, car, machinery, project and working-capital (OD/CC) loan options in India. Understand eligibility, documents and EMIs, then connect with a relevant lending partner. We are a marketplace, not a lender.",
+      "Explore personal, business, home and other loan options in India. Understand eligibility, documents and EMIs. We are a marketplace, not a lender.",
     path: "/",
     keywords: ["loan marketplace India", "compare loan options", "loan eligibility", "EMI calculator"],
   }),

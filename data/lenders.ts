@@ -7,7 +7,7 @@ import type { Lender } from "@/types/content";
  * goes live, keep only lenders the business has an active arrangement with,
  * and get each lender's written permission (and its official logo files) to
  * display its brand. Until then `lendersConfirmed` stays false and the strip
- * shows a visible "for review" note.
+ * shows the trademark notice below the logos.
  *
  * To use an official logo: put the file in `public/images/lenders/` (SVG or
  * a transparent PNG about 160 × 48 px) and set `logo` to its path. Without a
@@ -40,6 +40,7 @@ export const lendersContent = {
   eyebrow: "Banks and NBFCs",
   heading: "Options from leading banks and NBFCs",
   intro: "We help you understand and approach suitable lenders. The lender makes every credit decision.",
-  reviewNote:
-    "For review only. Lender names and logos are trademarks of their owners and will stay on the live site only after each lender's partnership and written logo permission are confirmed.",
+  /** Shown under the logos while `lendersConfirmed` is false, and on the Disclaimer page. */
+  trademarkNotice:
+    "Lender names and logos are trademarks of their respective owners and are shown only to identify banks and NBFCs that operate in India. RG Capital Solution is independent. It is not currently a partner or authorised agent of these lenders, and they have not sponsored or endorsed this website. Showing a name or logo does not mean that a loan from that lender is available through us.",
 };

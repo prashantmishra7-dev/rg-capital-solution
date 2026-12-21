@@ -82,7 +82,8 @@ export function ContactForm({ loanOptions, directContact }: ContactFormProps) {
   const liveErrors = (k: keyof EnquiryInput) => errors[k]?.message;
 
   return (
-    <form className="form" noValidate onSubmit={(e) => handleSubmit(onValid, onInvalid)(e)} aria-describedby="form-required-note">
+    // method="post" keeps personal details out of the URL if the form is submitted before JavaScript loads.
+    <form className="form" method="post" noValidate onSubmit={(e) => handleSubmit(onValid, onInvalid)(e)} aria-describedby="form-required-note">
       <p id="form-required-note" className="form__note">
         All fields are required unless marked optional. Please do not include bank details, card numbers, passwords or documents.
       </p>
@@ -142,6 +143,7 @@ export function ContactForm({ loanOptions, directContact }: ContactFormProps) {
           <input
             id="enquiry-consent"
             type="checkbox"
+            aria-required="true"
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? "enquiry-consent-error" : undefined}
             {...register("consent")}

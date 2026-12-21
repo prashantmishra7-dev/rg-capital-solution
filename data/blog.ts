@@ -109,7 +109,7 @@ export const articles: BlogArticle[] = [
     sources: [sources.rbi],
     relatedLoanSlugs: ["personal-loan", "home-loan"],
     seo: {
-      title: "How EMI Is Calculated: Formula and Worked Example",
+      title: "How EMI Is Calculated, With Example",
       description:
         "Understand the reducing-balance EMI formula with a worked example in rupees, and see how tenure changes your monthly instalment and total interest.",
       path: "/blog/how-emi-is-calculated",
@@ -195,7 +195,7 @@ export const articles: BlogArticle[] = [
     sources: [sources.uidai, sources.incomeTax, sources.rbi],
     relatedLoanSlugs: ["home-loan", "business-loan", "loan-against-property"],
     seo: {
-      title: "Loan Documents Checklist: Personal, Home and Business Loans",
+      title: "Loan Documents Checklist for India",
       description:
         "A clear checklist of documents lenders commonly request for personal, home and business loans in India, and why each one matters.",
       path: "/blog/loan-documents-checklist",
@@ -261,7 +261,7 @@ export const articles: BlogArticle[] = [
     sources: [sources.cibil, sources.experian, sources.rbi],
     relatedLoanSlugs: ["personal-loan", "business-loan"],
     seo: {
-      title: "Credit Report and Loan Eligibility: What Lenders Look For",
+      title: "Credit Report and Loan Eligibility",
       description:
         "Learn what your credit report contains, how lenders in India use it to assess loan eligibility, and practical steps to maintain a healthy credit history.",
       path: "/blog/credit-score-and-loan-eligibility",
@@ -325,7 +325,7 @@ export const articles: BlogArticle[] = [
     sources: [sources.sachet, sources.rbiCms, sources.rbi],
     relatedLoanSlugs: ["personal-loan", "loan-against-property"],
     seo: {
-      title: "Responsible Borrowing Checklist: Questions Before You Sign",
+      title: "Responsible Borrowing Checklist",
       description:
         "Check affordability, understand the full cost of a loan and learn how to verify a lender in India before you share documents or sign an agreement.",
       path: "/blog/responsible-borrowing-checklist",

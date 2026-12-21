@@ -12,9 +12,9 @@ import { faqsById } from "@/data/faqs";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Loan Eligibility: What Lenders Usually Consider",
+  title: "Loan Eligibility: What Lenders Check",
   description:
-    "Understand common loan eligibility factors in India: income, credit history, existing obligations, loan amount and tenure, and documents. Criteria vary by lender.",
+    "Common loan eligibility factors in India: income, credit history, existing obligations, loan amount and tenure, and documents. Criteria vary by lender.",
   path: "/eligibility",
   keywords: ["personal loan eligibility", "loan eligibility criteria India", "home loan eligibility"],
 });

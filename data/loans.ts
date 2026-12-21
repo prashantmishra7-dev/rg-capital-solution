@@ -241,9 +241,9 @@ export const loanDetails: LoanDetail[] = [
     relatedArticleSlugs: ["how-emi-is-calculated", "credit-score-and-loan-eligibility"],
     disclaimer: RATE_NOTE,
     seo: {
-      title: "Personal Loan: Eligibility, Documents and EMI",
+      title: "Personal Loan: Eligibility and EMI",
       description:
-        "Understand how personal loans work in India, common eligibility factors, documents lenders usually ask for, and how to estimate your EMI before you enquire.",
+        "How personal loans work in India: common eligibility factors, documents lenders usually ask for, and how to estimate your EMI before you enquire.",
       path: "/loans/personal-loan",
       keywords: ["personal loan eligibility", "personal loan documents", "personal loan EMI"],
     },
@@ -334,7 +334,7 @@ export const loanDetails: LoanDetail[] = [
     relatedArticleSlugs: ["loan-documents-checklist", "how-emi-is-calculated"],
     disclaimer: RATE_NOTE,
     seo: {
-      title: "Home Loan: Eligibility, Property Documents and EMI",
+      title: "Home Loan: Eligibility, Documents, EMI",
       description:
         "A plain-language guide to home loans in India: how lenders assess eligibility, which income and property documents to prepare, and how to estimate EMI.",
       path: "/loans/home-loan",
@@ -418,7 +418,7 @@ export const loanDetails: LoanDetail[] = [
     relatedArticleSlugs: ["loan-documents-checklist", "credit-score-and-loan-eligibility"],
     disclaimer: RATE_NOTE,
     seo: {
-      title: "Business Loan: Requirements, Documents and Process",
+      title: "Business Loan: Eligibility, Documents",
       description:
         "Understand business loan requirements in India: business vintage, turnover, banking, documents and the steps from enquiry to the lender's decision.",
       path: "/loans/business-loan",
@@ -498,7 +498,7 @@ export const loanDetails: LoanDetail[] = [
     relatedArticleSlugs: ["loan-documents-checklist", "responsible-borrowing-checklist"],
     disclaimer: RATE_NOTE,
     seo: {
-      title: "Loan Against Property: How It Works and What to Prepare",
+      title: "Loan Against Property: How It Works",
       description:
         "Learn how a loan against property works in India, how lenders value property, the documents involved and the risks to consider before mortgaging.",
       path: "/loans/loan-against-property",
@@ -581,7 +581,7 @@ export const loanDetails: LoanDetail[] = [
     relatedArticleSlugs: ["loan-documents-checklist", "how-emi-is-calculated"],
     disclaimer: RATE_NOTE,
     seo: {
-      title: "Commercial Property Purchase Loan: Eligibility and Documents",
+      title: "Commercial Property Purchase Loan",
       description:
         "How loans to buy a shop, office or commercial property work in India: your own contribution, how lenders assess the property, documents to prepare and EMI.",
       path: "/loans/commercial-property-purchase",
@@ -664,9 +664,9 @@ export const loanDetails: LoanDetail[] = [
     relatedArticleSlugs: ["loan-documents-checklist", "responsible-borrowing-checklist"],
     disclaimer: RATE_NOTE,
     seo: {
-      title: "Project Funding: How Lenders Assess Projects and What to Prepare",
+      title: "Project Funding: How Lenders Assess It",
       description:
-        "A plain-language guide to project funding in India: project reports, promoters' contribution, approvals, staged disbursement and the documents lenders review.",
+        "A clear guide to project funding in India: project reports, promoters' contribution, approvals, staged disbursement and the documents lenders review.",
       path: "/loans/project-funding",
       keywords: ["project funding", "project finance India", "project loan documents"],
     },
@@ -747,7 +747,7 @@ export const loanDetails: LoanDetail[] = [
     relatedArticleSlugs: ["how-emi-is-calculated", "credit-score-and-loan-eligibility"],
     disclaimer: RATE_NOTE,
     seo: {
-      title: "Car Loan: Eligibility, Documents and EMI for New and Used Cars",
+      title: "Car Loan: Eligibility, Documents, EMI",
       description:
         "Understand car loans in India: down payment, hypothecation, eligibility, documents for new and used cars, and how to estimate your EMI before you enquire.",
       path: "/loans/car-loan",
@@ -834,7 +834,7 @@ export const loanDetails: LoanDetail[] = [
     relatedArticleSlugs: ["loan-documents-checklist", "credit-score-and-loan-eligibility"],
     disclaimer: RATE_NOTE,
     seo: {
-      title: "Overdraft and Cash Credit (OD/CC): How Working-Capital Limits Work",
+      title: "Overdraft and Cash Credit (OD/CC)",
       description:
         "Understand OD and CC limits for businesses in India: drawing power, interest on utilised amount, security, renewal and the documents lenders review.",
       path: "/loans/overdraft-cash-credit",
@@ -917,7 +917,7 @@ export const loanDetails: LoanDetail[] = [
     relatedArticleSlugs: ["loan-documents-checklist", "how-emi-is-calculated"],
     disclaimer: RATE_NOTE,
     seo: {
-      title: "Machinery Loan: Eligibility, Documents and EMI for Equipment",
+      title: "Machinery Loan: Eligibility and EMI",
       description:
         "How machinery and equipment loans work for businesses in India: what lenders assess, supplier and business documents to prepare, and how to estimate EMI.",
       path: "/loans/machinery-loan",

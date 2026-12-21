@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl, siteConfig } from "@/config/site";
 
-/** Blocks all crawling unless NEXT_PUBLIC_ALLOW_INDEXING=true (production only). */
+/** Blocks all crawling unless `siteConfig.allowIndexing` is on (live production deployment only). */
 export default function robots(): MetadataRoute.Robots {
   if (!siteConfig.allowIndexing) {
     return { rules: { userAgent: "*", disallow: "/" } };

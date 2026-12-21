@@ -8,7 +8,7 @@ import { faqGroups, faqs } from "@/data/faqs";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Frequently Asked Questions About Loans and Our Marketplace",
+  title: "Loan and Marketplace FAQs",
   description:
     "Answers about our loan marketplace, loan categories, eligibility, documents, EMI calculations and the enquiry process. Lender-specific terms always apply.",
   path: "/faq",

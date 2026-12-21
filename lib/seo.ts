@@ -46,12 +46,29 @@ export function organizationJsonLd(): JsonLd {
       : undefined;
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    // LocalBusiness, not FinancialService: the company is a marketplace, not a financial institution.
+    "@type": contact.postalAddress ? ["Organization", "LocalBusiness"] : "Organization",
     "@id": orgId,
     name: siteConfig.name,
     ...(siteConfig.legalEntityName ? { legalName: siteConfig.legalEntityName } : {}),
     url: siteConfig.url,
+    logo: absoluteUrl("/brand/rg-capital-logo.svg"),
+    image: absoluteUrl("/opengraph-image"),
     description: siteConfig.roleStatement,
+    ...(contact.email ? { email: contact.email } : {}),
+    ...(contact.phones.length > 0 ? { telephone: contact.phones } : {}),
+    ...(contact.postalAddress
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: contact.postalAddress.street,
+            addressLocality: contact.postalAddress.locality,
+            addressRegion: contact.postalAddress.region,
+            postalCode: contact.postalAddress.postalCode,
+            addressCountry: contact.postalAddress.country,
+          },
+        }
+      : {}),
     areaServed: { "@type": "Country", name: "India" },
     knowsAbout: ["Personal loans", "Home loans", "Business loans", "Loan against property", "EMI calculation"],
     ...(contactPoint ? { contactPoint } : {}),
@@ -103,6 +120,24 @@ export function loanServiceJsonLd(category: LoanCategory, path: string): JsonLd 
     provider: { "@id": orgId },
     areaServed: { "@type": "Country", name: "India" },
     url: absoluteUrl(path),
+  };
+}
+
+/** The free EMI calculator tool. */
+export function calculatorJsonLd(name: string, description: string, path: string): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    description,
+    url: absoluteUrl(path),
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    inLanguage: "en-IN",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "INR" },
+    provider: { "@id": orgId },
   };
 }
 

@@ -1,3 +1,57 @@
-.site-footer__dl a{
+/* Long email addresses wrap on phones and tablets, so the page never scrolls sideways. */
+.site-footer__dl dd,
+.contact-list dd {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 68rem) {
+  .site-footer__dl a {
     text-wrap: nowrap;
+  }
+}
+
+/* Floating WhatsApp and call buttons, bottom right, clear of the homepage slideshow controls. */
+.quick-contact {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  gap: var(--space-3);
+}
+.quick-contact__btn {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+.quick-contact__btn:hover {
+  color: #fff;
+  filter: brightness(0.9);
+}
+.quick-contact__btn:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+}
+.quick-contact__btn--whatsapp {
+  background: #128c7e;
+}
+.quick-contact__btn--call {
+  background: var(--color-blue);
+}
+/* Room to scroll the last footer line clear of the buttons. */
+.site-footer {
+  padding-bottom: 5rem;
+}
+@media (min-width: 68rem) {
+  .quick-contact__btn--call {
+    display: none;
+  }
+}
+/* Back-to-top sits on the left. It only appears after scrolling past the slideshow. */
+.to-top {
+  right: auto;
+  left: max(1rem, env(safe-area-inset-left));
 }

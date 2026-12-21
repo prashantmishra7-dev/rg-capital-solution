@@ -2,16 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EmiCalculator } from "@/components/calculator/EmiCalculator";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Notice } from "@/components/ui/Notice";
 import { Section } from "@/components/ui/Section";
 import { faqsById } from "@/data/faqs";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, calculatorJsonLd } from "@/lib/seo";
+
+const description =
+  "Free EMI calculator in rupees. Enter the loan amount, interest rate and tenure in months or years to estimate your EMI, total interest and total repayment.";
 
 export const metadata: Metadata = buildMetadata({
-  title: "EMI Calculator: Estimate Your Monthly Loan Instalment",
-  description:
-    "Free EMI calculator in rupees. Enter the loan amount, interest rate and tenure in months or years to estimate your EMI, total interest and total repayment.",
+  title: "EMI Calculator for Loans in India",
+  description,
   path: "/emi-calculator",
   keywords: ["EMI calculator", "loan EMI calculator India", "EMI calculation"],
 });
@@ -67,6 +70,7 @@ export default function EmiCalculatorPage() {
       </Section>
 
       <FaqSection tone="white" title="EMI questions" items={faqsById(["emi-meaning", "emi-accuracy"])} />
+      <JsonLd data={calculatorJsonLd("EMI Calculator", description, "/emi-calculator")} />
     </>
   );
 }

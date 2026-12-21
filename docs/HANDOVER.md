@@ -147,7 +147,7 @@ No component changes are needed for steps 1 to 3.
 
 | Feature | Current behaviour | Needed |
 | --- | --- | --- |
-| Contact enquiries | **Emailed to the company inbox** by `/api/enquiry` once SMTP settings are added. The inbox is the dummy `enquiries@example.com` (`config/site.ts`, or `ENQUIRY_TO_EMAIL`). Without SMTP settings, the form says the enquiry was **not** sent and keeps the visitor's input. Nothing is stored in browser storage. | Real inbox and SMTP account from the company's email provider; optional CRM; consent logging and data-retention policy. The rate limit is per server instance; use a shared store if running several instances |
+| Contact enquiries | **Emailed to the company inbox** by `/api/enquiry` once SMTP settings are added. The inbox is `enquiryInbox` in `config/site.ts`, unless `ENQUIRY_TO_EMAIL` is set. Without SMTP settings, the form says the enquiry was **not** sent and keeps the visitor's input. Nothing is stored in browser storage. | Real inbox and SMTP account from the company's email provider; optional CRM; consent logging and data-retention policy. The rate limit is per server instance; use a shared store if running several instances |
 | Enquiry routing to lending partners | Not implemented | Partner integrations and the consent flow required by law and partner agreements |
 | Content editing | Edit files in `/data` | CMS (see section 6) |
 | Analytics | None | Add only with a consent mechanism and an updated Privacy Policy |
@@ -160,7 +160,7 @@ The brand is **RG Capital Solution**. The name, domain and trademark availabilit
 
 - Placeholders: legal entity, CIN, GSTIN, contact details, office address, grievance officer, lending partners and leadership are all "To be confirmed".
 - Loan categories: the nine products were confirmed by the owner on 2026-12-14. Lending-partner arrangements for each still need to be in place.
-- Lender logo strip (homepage, `data/lenders.ts`): placeholder text wordmarks for 18 Indian banks and NBFCs. Bank names and logos are trademarks: before launch keep only lenders the business actually works with, get each one's written permission and official logo files (put them in `public/images/lenders/` and set `logo`), then set `lendersConfirmed = true` to remove the "placeholder" note.
+- Lender logo strip (homepage, `data/lenders.ts`): placeholder text wordmarks for 18 Indian banks and NBFCs. Bank names and logos are trademarks: before launch keep only lenders the business actually works with, get each one's written permission and official logo files (put them in `public/images/lenders/` and set `logo`), then set `lendersConfirmed = true` to remove the trademark notice under the logos.
 - Interest rates and fees: deliberately not shown anywhere until verified.
 - Images: original illustrations, not photography (see section 5).
 - Blog: four articles credited to the editorial team. No named author or reviewer is shown until genuine people are confirmed. Source links point to official home or index pages and should be checked and, ideally, deepened to the exact circular or page before publication.
@@ -177,6 +177,6 @@ The brand is **RG Capital Solution**. The name, domain and trademark availabilit
 - [ ] Replace the remaining placeholder illustrations (loan cards, About Us, blog) with photography if wanted; banners already use Unsplash photos
 - [ ] Set the real company inbox (`ENQUIRY_TO_EMAIL` or `enquiryInbox`), `ENQUIRY_FROM_EMAIL` and SMTP settings on production; send a test enquiry from the live site
 - [ ] Configure SPF/DKIM for the sender domain so enquiry emails are not marked as spam
-- [ ] Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ALLOW_INDEXING=true` on production only
+- [ ] Check that `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ALLOW_INDEXING` are unset, or set to the live domain and `true`, on production
 - [ ] Run `npm run check`, `test:a11y`, `test:interactions`; complete the manual checks in `docs/ACCESSIBILITY.md`
 - [ ] Validate structured data, submit the sitemap, run PageSpeed Insights on the live URL

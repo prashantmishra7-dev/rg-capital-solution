@@ -10,9 +10,9 @@ import { aboutContent } from "@/data/pages";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Us: An Indian Loan Marketplace Focused on Clarity",
+  title: "About Us: A Clear Loan Marketplace",
   description:
-    "Learn about RG Capital Solution, our mission, values and business model as a loan marketplace and DSA. We are not a bank or NBFC; lenders decide approval and terms.",
+    "Our mission, values and business model as a loan marketplace and DSA. We are not a bank or NBFC; lenders decide approval and terms.",
   path: "/about-us",
 });
 
@@ -76,7 +76,8 @@ export default function AboutPage() {
             <div key={r.label}><dt>{r.label}</dt><dd>{r.value ?? <Placeholder />}</dd></div>
           ))}
           <div><dt>Registered office</dt><dd>{siteConfig.contact.address ?? <Placeholder />}</dd></div>
-          <div><dt>Lending partners</dt><dd><Placeholder label="All Government Banks, All Private Banks and NBFC's" /></dd></div>
+          {/* Hidden until partnerships are signed. List only lenders with a written agreement.
+          <div><dt>Lending partners</dt><dd><Placeholder label="All Government Banks, All Private Banks and NBFC's" /></dd></div> */}
           <div><dt>Leadership team</dt><dd><Placeholder label="Rahul Ghosh" /></dd></div>
         </dl>
       </Section>

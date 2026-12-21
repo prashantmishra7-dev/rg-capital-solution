@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Notice, Placeholder } from "@/components/ui/Notice";
+import { Placeholder } from "@/components/ui/Notice";
 import { siteConfig } from "@/config/site";
 import { getLegalPage } from "@/data/legal";
 import { formatDate } from "@/lib/format";
@@ -17,6 +17,8 @@ export function LegalTemplate({ slug }: { slug: string }) {
   const page = getLegalPage(slug);
   if (!page) notFound();
   const officer = siteConfig.grievanceOfficer;
+  // Hidden until the officer's name is filled in `config/site.ts`.
+  const showOfficer = slug === "grievance-redressal" && officer.name !== null;
 
   return (
     <>
@@ -32,16 +34,17 @@ export function LegalTemplate({ slug }: { slug: string }) {
       </section>
       <div className="section section--white">
         <div className="container container--article">
+          {/* Still to do: have a qualified legal professional review these pages (see data/legal.ts).
           <Notice tone="caution" title="Template pending legal review">
             Text in square brackets must be completed, and the whole page reviewed by a qualified legal professional, before this website goes live.
-          </Notice>
+          </Notice> */}
           <nav className="toc toc--inline" aria-label="Sections on this page">
             <p className="toc__title">On this page</p>
             <ol>
               {page.sections.map((s) => (
                 <li key={s.id}><a href={`#${s.id}`}>{s.heading}</a></li>
               ))}
-              {slug === "grievance-redressal" ? <li><a href="#grievance-officer">Contact our grievance officer</a></li> : null}
+              {showOfficer ? <li><a href="#grievance-officer">Contact our grievance officer</a></li> : null}
             </ol>
           </nav>
           <div className="prose">
@@ -52,7 +55,7 @@ export function LegalTemplate({ slug }: { slug: string }) {
                 {s.list ? <ul>{s.list.map((li) => <li key={li}>{li}</li>)}</ul> : null}
               </section>
             ))}
-            {slug === "grievance-redressal" ? (
+            {showOfficer ? (
               <section aria-labelledby="grievance-officer">
                 <h2 id="grievance-officer">Contact our grievance officer</h2>
                 <dl className="facts facts--compact">

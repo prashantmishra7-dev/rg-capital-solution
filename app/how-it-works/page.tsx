@@ -13,9 +13,9 @@ import { howItWorksContent, marketplaceSteps } from "@/data/pages";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "How It Works: From Loan Discovery to the Lender's Decision",
+  title: "How Our Loan Marketplace Works",
   description:
-    "See how our loan marketplace works: what we do, what information you may need, how enquiries are handled, and which decisions rest with the lending institution.",
+    "See how our loan marketplace works: what we do, what information you may need, how enquiries are handled and which decisions rest with the lender.",
   path: "/how-it-works",
   keywords: ["how loan marketplace works", "DSA loan process", "loan enquiry process"],
 });

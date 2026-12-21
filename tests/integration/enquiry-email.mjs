@@ -10,6 +10,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { chromium } from "playwright";
 import { SMTPServer } from "smtp-server";
+import { siteConfig } from "../../config/site.ts";
 
 const SMTP_PORT = 2525;
 const WEB_PORT = 3200;
@@ -88,7 +89,7 @@ await check("honeypot submissions get a normal reply but no email", async () => 
   assert.equal(received.length, 0);
 });
 
-await check("the real form in a browser emails the enquiry to the default dummy inbox", async () => {
+await check("the real form in a browser emails the enquiry to the default company inbox", async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
   await page.goto(`${BASE}/contact-us?loan=home-loan`, { waitUntil: "networkidle" });
@@ -106,7 +107,7 @@ await check("the real form in a browser emails the enquiry to the default dummy 
 
   assert.equal(received.length, 1);
   const mail = received[0];
-  assert.deepEqual(mail.to, ["enquiries@example.com"]);
+  assert.deepEqual(mail.to, [siteConfig.enquiryInbox]);
   assert.equal(mail.from, "website@example.com");
   assert.match(mail.raw, /Subject: New enquiry ENQ-\d{8}-[0-9A-F]{6}: Home Loan from Asha Rao/);
   assert.match(mail.raw, /Reply-To: "?Asha Rao"? <asha@example.com>/);

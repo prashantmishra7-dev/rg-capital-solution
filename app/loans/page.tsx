@@ -11,9 +11,9 @@ import { loanRepository } from "@/lib/content/loans";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Loan Categories: Personal, Business, Home, Property, Car, Machinery and More",
+  title: "Compare Loan Types in India",
   description:
-    "Compare the loan categories we can help with. See typical uses, what lenders usually consider and the documents to prepare for personal, business, home, property, car, machinery, project and OD/CC financing.",
+    "Compare personal, business, home, property, car, machinery and other loans: typical uses, what lenders usually consider and the documents to prepare.",
   path: "/loans",
   keywords: ["loan comparison", "types of loans India", "loan categories"],
 });

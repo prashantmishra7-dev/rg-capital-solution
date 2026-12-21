@@ -20,7 +20,7 @@ export function LenderStrip() {
         <div className="container">
           <p className="lenders__note">
             <Info size={16} aria-hidden="true" />
-            {c.reviewNote}
+            {c.trademarkNotice}
           </p>
         </div>
       ) : null}

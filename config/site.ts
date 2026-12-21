@@ -42,7 +42,11 @@ export interface SiteConfig {
     email: string | null;
     /** Add one or more numbers. Each shows as its own tap-to-call link. */
     phones: string[];
+    /** Number for the floating WhatsApp button. `null` hides the button. */
+    whatsapp: string | null;
     address: string | null;
+    /** The same address in parts, for structured data only. Keep in step with `address`. */
+    postalAddress: { street: string; locality: string; region: string; postalCode: string; country: string } | null;
     hours: string | null;
   };
   grievanceOfficer: {
@@ -57,7 +61,17 @@ export interface SiteConfig {
   allowIndexing: boolean;
 }
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const PRODUCTION_URL = "https://www.rgcapitalsolution.com";
+
+// Any production build uses the live domain, so a missing variable can never publish localhost URLs.
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? PRODUCTION_URL : "http://localhost:3000")
+).replace(/\/$/, "");
+
+// Indexing is on for Vercel's production deployment only. NEXT_PUBLIC_ALLOW_INDEXING ("true"/"false") overrides this.
+const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING
+  ? process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true"
+  : process.env.VERCEL_ENV === "production";
 
 export const siteConfig: SiteConfig = {
   name: "RG Capital Solution",
@@ -79,7 +93,15 @@ export const siteConfig: SiteConfig = {
   contact: {
     email: "rahul-ghosh@rgcapitalsolution.com",
     phones: ["+91 8761979025", "+91 9101111908"],
+    whatsapp: "+91 8761979025",
     address: "116-A, 1st Floor, Duttani Prism IT Park, Behind Unity Mall (Duttani Mall), Vasai West 401207",
+    postalAddress: {
+      street: "116-A, 1st Floor, Duttani Prism IT Park, Behind Unity Mall (Duttani Mall)",
+      locality: "Vasai West",
+      region: "Maharashtra",
+      postalCode: "401207",
+      country: "IN",
+    },
     hours: "10 AM to 7 PM",
   },
   grievanceOfficer: {
@@ -101,7 +123,7 @@ export const siteConfig: SiteConfig = {
     border: "#E2E8F0",
     subtle: "#EEF3F8",
   },
-  allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
+  allowIndexing,
 };
 
 export const PLACEHOLDER_LABEL = "To be confirmed";
