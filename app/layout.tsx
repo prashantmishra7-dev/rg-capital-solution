@@ -16,7 +16,6 @@ import "./styles/components.css";
 import "./styles/sections.css";
 import "./styles/motion.css";
 import "./styles/custom.css";
-<meta name="google-site-verification" content="uh4xXxf9SDGdWn3jPEI3THISCskw6VRFYTW6ZBDWGbc" />
 
 const manrope = localFont({
   src: [
@@ -34,6 +33,8 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   formatDetection: { telephone: false },
+  // Google Search Console ownership. Keep this and public/google30530b293ca040b5.html, or verification is lost.
+  verification: { google: "uh4xXxf9SDGdWn3jPEI3THISCskw6VRFYTW6ZBDWGbc" },
   robots: siteConfig.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
 };
 
