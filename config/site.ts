@@ -45,12 +45,12 @@ export interface SiteConfig {
     address: string | null;
     hours: string | null;
   };
-  // grievanceOfficer: {
-  //   name: string | null;
-  //   email: string | null;
-  //   phone: string | null;
-  //   address: string | null;
-  // };
+  grievanceOfficer: {
+    name: string | null;
+    email: string | null;
+    phone: string | null;
+    address: string | null;
+  };
   /** Only add profiles that exist and are maintained. */
   socialProfiles: { label: string; href: string }[];
   colors: BrandColors;
@@ -75,20 +75,19 @@ export const siteConfig: SiteConfig = {
     // { label: "Company Identification Number (CIN)", value: null },
     // { label: "GSTIN", value: null },
   ],
-  // Dummy address until the company email is confirmed. example.com never receives mail.
   enquiryInbox: "rahul-ghosh@rgcapitalsolution.com",
   contact: {
-  email: "rahul-ghosh@rgcapitalsolution.com",
+    email: "rahul-ghosh@rgcapitalsolution.com",
     phones: ["+91 8761979025", "+91 9101111908"],
-    address: "116-A, 1st Floor Duttani Prism IT Park, Behind Unity Mall Known as Duttani Mall. Vasai West- 401207",
-    hours: "10 AM to 7PM",
+    address: "116-A, 1st Floor, Duttani Prism IT Park, Behind Unity Mall (Duttani Mall), Vasai West 401207",
+    hours: "10 AM to 7 PM",
   },
-  // grievanceOfficer: {
-  //   name: null,
-  //   email: null,
-  //   phone: null,
-  //   address: null,
-  // },
+  grievanceOfficer: {
+    name: null,
+    email: null,
+    phone: null,
+    address: null,
+  },
   socialProfiles: [],
   colors: {
     navy: "#102A43",
