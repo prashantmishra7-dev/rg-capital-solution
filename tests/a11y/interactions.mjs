@@ -51,6 +51,33 @@ await check("mobile menu toggles and closes on Escape", async () => {
   await page.setViewportSize({ width: 1280, height: 900 });
 });
 
+await check("site search: finds loans and FAQs, opens the answer, handles no match, Escape returns focus", async () => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const trigger = page.getByRole("button", { name: "Search", exact: true });
+  const input = page.getByLabel("Search loans, guides and questions");
+  const status = page.locator(".search-dialog__status");
+  await trigger.click();
+  await page.getByText("Popular pages").waitFor();
+  assert.equal(await input.evaluate((el) => el === document.activeElement), true, "input focused");
+  await input.fill("zzzqqq");
+  assert.match(await status.textContent(), /No results/);
+  await page.keyboard.press("Escape");
+  assert.equal(await trigger.evaluate((el) => el === document.activeElement), true, "focus returned");
+  await trigger.click();
+  await input.fill("home loan");
+  await page.keyboard.press("Enter");
+  await page.waitForURL(BASE + "/loans/home-loan");
+  assert.equal(await page.locator(".search-dialog").evaluate((d) => d.open), false, "closed after choosing");
+  // From another page, then again while already on the FAQ page.
+  for (const [q, answer] of [["who decides approval", "The lending institution alone decides"], ["bank or a lender", "We do not lend money, and we do not decide"]]) {
+    await trigger.click();
+    await input.fill(q);
+    await page.locator(".search-result", { hasText: "FAQ" }).first().click();
+    await page.locator(".accordion__panel", { hasText: answer }).first().waitFor({ state: "visible" });
+    assert.match(page.url(), /\/faq#question-/);
+  }
+});
+
 await check("FAQ accordion toggles aria-expanded and reveals the answer", async () => {
   await page.goto(BASE + "/faq", { waitUntil: "networkidle" });
   const btn = page.getByRole("button", { name: "Is RG Capital Solution a bank or a lender?" });
@@ -161,8 +188,7 @@ await check("scroll reveal shows content as it scrolls into view; back-to-top re
   const faq = p.locator(".accordion").first();
   assert.equal(await faq.evaluate((el) => el.classList.contains("reveal") && !el.classList.contains("is-revealed")), true, "hidden before scrolling");
   await faq.scrollIntoViewIfNeeded();
-  await p.waitForTimeout(1000);
-  assert.equal(await faq.evaluate((el) => getComputedStyle(el).opacity), "1");
+  await p.waitForFunction((el) => getComputedStyle(el).opacity === "1", await faq.elementHandle(), { timeout: 5000 });
   const toTop = p.getByRole("button", { name: "Back to top" });
   await toTop.click();
   await p.waitForFunction(() => window.scrollY === 0);

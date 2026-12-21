@@ -26,7 +26,6 @@ export async function Footer() {
         <div className="site-footer__top">
           <div className="site-footer__brand">
             <Logo onDark />
-            <p className="site-footer__tagline">{siteConfig.tagline}</p>
             <p className="site-footer__role">{siteConfig.roleStatement}</p>
           </div>
           <nav aria-label="Footer" className="site-footer__nav">

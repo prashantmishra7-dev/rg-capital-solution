@@ -45,7 +45,7 @@ export default function FaqPage() {
                 <section key={g.id} id={`faq-${g.id}`} aria-labelledby={`faq-${g.id}-title`} className="faq-group">
                   <h2 id={`faq-${g.id}-title`}>{g.title}</h2>
                   <p className="faq-group__intro">{g.intro}</p>
-                  <Accordion items={items} />
+                  <Accordion items={items} linkable />
                 </section>
               );
             })}

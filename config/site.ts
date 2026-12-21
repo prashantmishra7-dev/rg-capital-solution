@@ -77,7 +77,8 @@ export const siteConfig: SiteConfig = {
   name: "RG Capital Solution",
   // The RG monogram already shows "RG", so the text beside it reads "Capital Solution".
   wordmark: { primary: "Capital", secondary: "Solution" },
-  tagline: "Loan options, explained clearly.",
+  /** Shown under the logo in the header and footer. */
+  tagline: "Your Financial Growth Partner",
   description:
     "RG Capital Solution is an India-focused loan marketplace that helps you explore loan categories, understand eligibility and documentation, and connect with relevant lending partners. We are not a bank or NBFC.",
   url: siteUrl,

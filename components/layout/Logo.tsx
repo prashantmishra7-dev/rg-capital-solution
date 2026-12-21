@@ -7,14 +7,14 @@ import { siteConfig } from "@/config/site";
  * rising swoosh and growth bars), traced from the owner's artwork and recoloured
  * to the site palette. The mark files live in `public/brand/`; the text beside
  * it reads "Capital Solution" from `siteConfig.wordmark` (the mark already
- * shows "RG"). See docs/HANDOVER.md, "Logo".
+ * shows "RG"), with `siteConfig.tagline` below, as in the owner's artwork. See docs/HANDOVER.md, "Logo".
  */
 const MARK_WIDTH = 636;
 const MARK_HEIGHT = 412;
 
 export function Logo({ onDark = false }: { onDark?: boolean }) {
   return (
-    <Link href="/" className={onDark ? "logo logo--on-dark" : "logo"} aria-label={`${siteConfig.name}, home`}>
+    <Link href="/" className={onDark ? "logo logo--on-dark" : "logo"} aria-label={`${siteConfig.name}: ${siteConfig.tagline}, home`}>
       <Image
         className="logo__mark"
         src={onDark ? "/brand/rg-capital-mark-dark.svg" : "/brand/rg-capital-mark.svg"}
@@ -28,6 +28,7 @@ export function Logo({ onDark = false }: { onDark?: boolean }) {
         <span className="logo__primary">{siteConfig.wordmark.primary}</span>
         <span className="logo__secondary">{siteConfig.wordmark.secondary}</span>
       </span>
+      <span className="logo__tagline">{siteConfig.tagline}</span>
     </Link>
   );
 }

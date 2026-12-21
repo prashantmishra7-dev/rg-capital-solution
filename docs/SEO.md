@@ -23,7 +23,7 @@ No ranking, rich result or answer-engine inclusion is guaranteed. The aim is a s
 | --- | --- | --- |
 | `Organization` + `LocalBusiness` | Every page | Description states the marketplace/DSA role. Contact point, legal name and `sameAs` are added automatically only when filled in config. Includes logo, email, phones and office address. No rating or licence claims |
 | `WebApplication` | `/emi-calculator` | The free calculator tool |
-| `WebSite` | Every page | No SearchAction because the site has no search |
+| `WebSite` | Every page | No SearchAction: site search opens in a dialog and has no results URL |
 | `BreadcrumbList` | Every inner page | Matches the visible breadcrumb |
 | `Service` | Loan pages | "Loan enquiry assistance" provided by the organisation. Deliberately **not** `LoanOrCredit` or `FinancialProduct`, which would present the company as the lender. No rates or fees |
 | `BlogPosting` | Articles | Headline, dates, image, organisation author, citations to sources |

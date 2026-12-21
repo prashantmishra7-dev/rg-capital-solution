@@ -1,17 +1,32 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { FaqItem } from "@/types/content";
 
 /**
  * Accessible accordion using native buttons (WAI-ARIA disclosure pattern).
+ * With `linkable`, `#question-<id>` in the URL (used by site search) opens that answer.
  * Answers stay in the DOM (hidden when collapsed) so content is server-rendered and searchable.
  */
-export function Accordion({ items, headingLevel = 3 }: { items: FaqItem[]; headingLevel?: 2 | 3 | 4 }) {
+export function Accordion({ items, headingLevel = 3, linkable = false }: { items: FaqItem[]; headingLevel?: 2 | 3 | 4; linkable?: boolean }) {
   const [open, setOpen] = useState<Set<string>>(new Set());
   const baseId = useId();
   const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
+
+  useEffect(() => {
+    if (!linkable) return;
+    const openFromHash = () => {
+      const item = items.find((i) => window.location.hash === `#question-${i.id}`);
+      if (item) setOpen((prev) => new Set(prev).add(item.id));
+    };
+    const frame = requestAnimationFrame(openFromHash);
+    window.addEventListener("hashchange", openFromHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", openFromHash);
+    };
+  }, [items, linkable]);
 
   const toggle = (id: string) =>
     setOpen((prev) => {
@@ -28,7 +43,7 @@ export function Accordion({ items, headingLevel = 3 }: { items: FaqItem[]; headi
         const buttonId = `${baseId}-${item.id}-button`;
         const panelId = `${baseId}-${item.id}-panel`;
         return (
-          <div className="accordion__item" key={item.id} data-open={isOpen || undefined}>
+          <div className="accordion__item" id={linkable ? `question-${item.id}` : undefined} key={item.id} data-open={isOpen || undefined}>
             <Heading className="accordion__heading">
               <button
                 type="button"

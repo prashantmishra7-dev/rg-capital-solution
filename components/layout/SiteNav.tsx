@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { homeSectionNav } from "@/data/navigation";
+import { SiteSearch } from "./SiteSearch";
 import type { NavItem, NavLink } from "@/types/content";
 
 interface SiteNavProps {
@@ -177,6 +178,8 @@ export function SiteNav({ items, loanLinks, cta }: SiteNavProps) {
           )}
         </ul>
       </nav>
+
+      <SiteSearch />
 
       <Link href={cta.href} className="btn btn--primary btn--md header__cta">
         <span>{cta.label}</span>
