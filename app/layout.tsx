@@ -16,6 +16,7 @@ import "./styles/components.css";
 import "./styles/sections.css";
 import "./styles/motion.css";
 import "./styles/custom.css";
+<meta name="google-site-verification" content="uh4xXxf9SDGdWn3jPEI3THISCskw6VRFYTW6ZBDWGbc" />
 
 const manrope = localFont({
   src: [
