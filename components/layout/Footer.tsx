@@ -50,7 +50,7 @@ export async function Footer() {
             <h2 id="footer-contact" className="site-footer__heading">Contact</h2>
             <dl className="site-footer__dl">
               <div><dt>Email</dt><dd><ContactValue value={contact.email} href={contact.email ? `mailto:${contact.email}` : undefined} /></dd></div>
-              <div><dt>Phone</dt><dd><ContactValue value={contact.phone} href={contact.phone ? `tel:${contact.phone.replace(/\s/g, "")}` : undefined} /></dd></div>
+              <div><dt>Phone</dt><dd>{contact.phone.length ? contact.phone.map((p) => (<div key={p}><a href={`tel:${p.replace(/\s/g, "")}`}>{p}</a></div>)) : <ContactValue value={null} />}</dd></div>
               <div><dt>Office</dt><dd><ContactValue value={contact.address} /></dd></div>
             </dl>
           </section>

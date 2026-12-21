@@ -15,17 +15,30 @@ export const metadata: Metadata = buildMetadata({
   path: "/contact-us",
 });
 
+type Row = { icon: typeof Phone; label: string; value: string | null; href?: string };
+
 export default async function ContactPage() {
   const loans = await loanRepository.listCategories();
   const options = loans.map((l) => ({ value: l.slug, label: l.name }));
   const { contact } = siteConfig;
-  const directContact = contact.email || contact.phone
-    ? `Please contact us directly${contact.email ? ` at ${contact.email}` : ""}${contact.email && contact.phone ? " or" : ""}${contact.phone ? ` on ${contact.phone}` : ""}.`
+  const hasPhones = contact.phones.length > 0;
+  const phoneText = contact.phones.join(" / ");
+  const directContact = contact.email || hasPhones
+    ? `Please contact us directly${contact.email ? ` at ${contact.email}` : ""}${contact.email && hasPhones ? " or" : ""}${hasPhones ? ` on ${phoneText}` : ""}.`
     : "Direct contact details will be published on this page shortly.";
 
-  const rows = [
+  const phoneRows: Row[] = hasPhones
+    ? contact.phones.map((p, i) => ({
+        icon: Phone,
+        label: i === 0 ? "Phone" : `Phone ${i + 1}`,
+        value: p,
+        href: `tel:${p.replace(/\s/g, "")}`,
+      }))
+    : [{ icon: Phone, label: "Phone", value: null }];
+
+  const rows: Row[] = [
     { icon: Mail, label: "Email", value: contact.email, href: contact.email ? `mailto:${contact.email}` : undefined },
-    { icon: Phone, label: "Phone", value: contact.phone, href: contact.phone ? `tel:${contact.phone.replace(/\s/g, "")}` : undefined },
+    ...phoneRows,
     { icon: Clock, label: "Hours", value: contact.hours },
     { icon: MapPin, label: "Office", value: contact.address },
   ];

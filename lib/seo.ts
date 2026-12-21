@@ -40,7 +40,7 @@ export function organizationJsonLd(): JsonLd {
             areaServed: "IN",
             availableLanguage: ["en"],
             ...(contact.email ? { email: contact.email } : {}),
-            ...(contact.phone ? { telephone: contact.phone } : {}),
+           ...(contact.phone.length ? { telephone: contact.phone[0] } : {}),
           },
         ]
       : undefined;
