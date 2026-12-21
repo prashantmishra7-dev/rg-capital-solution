@@ -78,6 +78,18 @@ export default async function ContactPage() {
             <Notice tone="caution" title="Stay safe">
               We never ask for upfront payments to approve a loan, or for passwords or one-time passwords. Verify anyone claiming to represent us using the details on this page.
             </Notice>
+             <div className="contact-map">
+              <iframe
+                src="https://maps.google.com/maps?q=Duttani+Prism+IT+Park,+Vasai+West,+Maharashtra+401207&z=17&output=embed"
+                title="RG Capital Solution office location"
+                width="100%"
+                height="300"
+                style={{ border: 0, borderRadius: "12px", marginTop: "24px" }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
           </aside>
         </div>
       </Section>

@@ -72,8 +72,8 @@ export const siteConfig: SiteConfig = {
     "RG Capital Solution is a loan marketplace and direct selling agent (DSA). We are not a bank or a non-banking financial company (NBFC) and we do not lend money. Loan approval, interest rates, fees and terms are decided solely by the relevant lending institution.",
   legalEntityName: "RG Capital Solution",
   registrations: [
-    { label: "Company Identification Number (CIN)", value: null },
-    { label: "GSTIN", value: null },
+    // { label: "Company Identification Number (CIN)", value: null },
+    // { label: "GSTIN", value: null },
   ],
   // Dummy address until the company email is confirmed. example.com never receives mail.
   enquiryInbox: "rahul-ghosh@rgcapitalsolution.com",

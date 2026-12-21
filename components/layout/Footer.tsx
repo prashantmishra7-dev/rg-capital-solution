@@ -17,7 +17,7 @@ export async function Footer() {
       ? { ...col, links: [...loans.map((l) => ({ label: l.name, href: `/loans/${l.slug}` })), { label: "All loan categories", href: "/loans" }] }
       : col,
   );
-  // const { contact, grievanceOfficer } = siteConfig;
+  const { contact, grievanceOfficer } = siteConfig;
   const year = new Date().getFullYear();
 
   return (
@@ -45,7 +45,7 @@ export async function Footer() {
           </nav>
         </div>
 
-        {/* <div className="site-footer__info">
+        <div className="site-footer__info">
           <section aria-labelledby="footer-contact">
             <h2 id="footer-contact" className="site-footer__heading">Contact</h2>
             <dl className="site-footer__dl">
@@ -65,7 +65,7 @@ export async function Footer() {
               <div><dt>Office</dt><dd><ContactValue value={contact.address} /></dd></div>
             </dl>
           </section>
-          <section aria-labelledby="footer-grievance">
+          {/* <section aria-labelledby="footer-grievance">
             <h2 id="footer-grievance" className="site-footer__heading">Grievance officer</h2>
             <dl className="site-footer__dl">
               <div><dt>Name</dt><dd><ContactValue value={grievanceOfficer.name} /></dd></div>
@@ -74,7 +74,7 @@ export async function Footer() {
             <p className="site-footer__small">
               <Link href="/grievance-redressal">How to raise a complaint</Link>
             </p>
-          </section>
+          </section> */}
           <section aria-labelledby="footer-company">
             <h2 id="footer-company" className="site-footer__heading">Company details</h2>
             <dl className="site-footer__dl">
@@ -84,7 +84,7 @@ export async function Footer() {
               ))}
             </dl>
           </section>
-        </div> */}
+        </div>
 
         <div className="site-footer__bottom">
           <p>© {year} {siteConfig.legalEntityName ?? siteConfig.name}. All rights reserved.</p>

@@ -76,8 +76,8 @@ export default function AboutPage() {
             <div key={r.label}><dt>{r.label}</dt><dd>{r.value ?? <Placeholder />}</dd></div>
           ))}
           <div><dt>Registered office</dt><dd>{siteConfig.contact.address ?? <Placeholder />}</dd></div>
-          <div><dt>Lending partners</dt><dd><Placeholder label="To be published once confirmed" /></dd></div>
-          <div><dt>Leadership team</dt><dd><Placeholder label="To be published once confirmed" /></dd></div>
+          <div><dt>Lending partners</dt><dd><Placeholder label="All Government Banks, All Private Banks and NBFC's" /></dd></div>
+          <div><dt>Leadership team</dt><dd><Placeholder label="Rahul Ghosh" /></dd></div>
         </dl>
       </Section>
 
