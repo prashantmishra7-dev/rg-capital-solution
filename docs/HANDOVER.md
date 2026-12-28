@@ -78,6 +78,10 @@ A category appears publicly (header menu, footer, listing, sitemap, contact-form
 
 The floating chat button (`components/layout/ChatWidget.tsx`) answers from the site's own content using `lib/chat.ts` and the search index. It is rule-based: it never quotes rates or fees, never promises approval, and offers WhatsApp, call and the enquiry form when it has no answer. Nothing typed is sent or stored. Change the suggested questions in `SUGGESTIONS` and fixed replies in `lib/chat.ts`.
 
+### Languages
+
+The language menu above the header (`components/layout/LanguageBar.tsx`) offers English plus nine Indian languages through Google Translate. On English pages nothing is loaded from Google. Choosing a language sets Google's `googtrans` cookie and reloads the page, and a note says the English version is the official one (see the Translations section of the disclaimer, and the Cookies section of the privacy policy). The logo and the EMI calculator's figures are marked `translate="no"`. Google does not translate text added after the page loads, so `retranslate()` in `lib/translate.ts` asks it again after each chat reply and search. Containers that get new text must be named with `aria-labelledby` and a visually hidden label, not `aria-label`: Google skips new text inside an element whose `aria-label` it has translated. To change the languages, edit `LANGUAGES` in `LanguageBar.tsx`. The Google domains are allowed in the Content-Security-Policy in `next.config.ts`.
+
 ## 4. Homepage carousel and animation
 
 **Header highlight on scroll:** on the homepage the header item for the section in view gets a filled navy pill (scroll spy in `SiteNav`); the section-to-item map is `homeSectionNav` in `data/navigation.ts`. On other pages the pill marks the current page. `aria-current="page"` always marks the real page.

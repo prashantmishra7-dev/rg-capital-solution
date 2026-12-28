@@ -198,21 +198,21 @@ export function EmiCalculator({ preset, showSchedule = false, headingLevel = 2, 
           <div className="calc__figure calc__figure--main">
             <dt>Monthly EMI</dt>
             {/* Keyed on the value so the figure replays a short highlight when it changes. */}
-            <dd key={result ? result.emi : "none"} className="calc__pop">
+            <dd key={result ? result.emi : "none"} className="calc__pop notranslate" translate="no">
               {result ? formatInr(result.emi) : "—"}
             </dd>
           </div>
           <div className="calc__figure">
             <dt>Principal</dt>
-            <dd>{result ? formatInr(principal) : "—"}</dd>
+            <dd className="notranslate" translate="no">{result ? formatInr(principal) : "—"}</dd>
           </div>
           <div className="calc__figure">
             <dt>Total interest</dt>
-            <dd>{result ? formatInr(result.totalInterest) : "—"}</dd>
+            <dd className="notranslate" translate="no">{result ? formatInr(result.totalInterest) : "—"}</dd>
           </div>
           <div className="calc__figure">
             <dt>Total repayment</dt>
-            <dd>{result ? formatInr(result.totalPayment) : "—"}</dd>
+            <dd className="notranslate" translate="no">{result ? formatInr(result.totalPayment) : "—"}</dd>
           </div>
         </dl>
 

@@ -14,7 +14,7 @@ const MARK_HEIGHT = 412;
 
 export function Logo({ onDark = false }: { onDark?: boolean }) {
   return (
-    <Link href="/" className={onDark ? "logo logo--on-dark" : "logo"} aria-label={`${siteConfig.name}: ${siteConfig.tagline}, home`}>
+    <Link href="/" translate="no" className={onDark ? "logo logo--on-dark notranslate" : "logo notranslate"} aria-label={`${siteConfig.name}: ${siteConfig.tagline}, home`}>
       <Image
         className="logo__mark"
         src={onDark ? "/brand/rg-capital-mark-dark.svg" : "/brand/rg-capital-mark.svg"}

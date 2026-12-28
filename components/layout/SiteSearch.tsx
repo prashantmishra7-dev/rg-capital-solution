@@ -2,9 +2,10 @@
 
 import { Search, X } from "lucide-react";
 import Link from "next/link";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { searchEntries, type SearchEntry } from "@/lib/search";
 import { loadSearchIndex } from "@/lib/search-client";
+import { retranslate } from "@/lib/translate";
 
 type Index = { status: "idle" | "loading" | "error" } | { status: "ready"; entries: SearchEntry[] };
 
@@ -16,6 +17,7 @@ export function SiteSearch() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const inputId = useId();
+  const dialogTitleId = useId();
 
   const load = async () => {
     setIndex({ status: "loading" });
@@ -38,6 +40,11 @@ export function SiteSearch() {
     e.preventDefault();
     if (query.trim()) listRef.current?.querySelector("a")?.click();
   };
+
+  // Translated pages: have Google translate new results once typing pauses.
+  useEffect(() => {
+    if (index.status === "ready") retranslate(600);
+  }, [query, index.status]);
 
   const searching = query.trim().length > 1;
   const entries = index.status === "ready" ? index.entries : [];
@@ -63,12 +70,15 @@ export function SiteSearch() {
       <dialog
         ref={dialogRef}
         className="search-dialog"
-        aria-label="Search this website"
+        aria-labelledby={dialogTitleId}
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
       >
         <div className="search-dialog__panel">
+          <span id={dialogTitleId} className="visually-hidden">
+            Search this website
+          </span>
           <form role="search" className="search-dialog__form" onSubmit={onSubmit}>
             <Search size={20} aria-hidden="true" />
             <label htmlFor={inputId} className="visually-hidden">

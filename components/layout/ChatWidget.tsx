@@ -6,6 +6,8 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "@/config/site";
 import { GREETING, replyTo, type ChatContact, type ChatLink, type ChatReply } from "@/lib/chat";
 import { loadSearchIndex } from "@/lib/search-client";
+import { retranslate } from "@/lib/translate";
+import { AssistantAvatar } from "./AssistantAvatar";
 
 type NewMessage = { from: "bot"; reply: ChatReply } | { from: "user"; text: string };
 type Message = NewMessage & { id: number };
@@ -24,12 +26,14 @@ export function ChatWidget({ whatsappHref }: { whatsappHref: string | null }) {
   const nextId = useRef(0);
   const inputId = useId();
   const titleId = useId();
+  const logLabelId = useId();
 
   const { contact } = siteConfig;
   const chatContact: ChatContact = { phones: contact.phones, whatsappHref, email: contact.email, address: contact.address, hours: contact.hours };
 
   useEffect(() => {
     logRef.current?.lastElementChild?.scrollIntoView({ block: "nearest" });
+    retranslate();
   }, [messages.length]);
 
   const add = (m: NewMessage) => setMessages((prev) => [...prev, { ...m, id: nextId.current++ }]);
@@ -84,7 +88,10 @@ export function ChatWidget({ whatsappHref }: { whatsappHref: string | null }) {
   return (
     <>
       <button type="button" className="quick-contact__btn quick-contact__btn--chat" onClick={open} aria-haspopup="dialog" aria-label="Chat with us">
-        <MessageCircle size={24} aria-hidden="true" />
+        <AssistantAvatar size={52} />
+        <span className="chat-launcher__badge" aria-hidden="true">
+          <MessageCircle size={13} strokeWidth={2.5} />
+        </span>
       </button>
       <dialog
         ref={dialogRef}
@@ -96,9 +103,10 @@ export function ChatWidget({ whatsappHref }: { whatsappHref: string | null }) {
       >
         <div className="chat-dialog__panel">
           <div className="chat-dialog__head">
-            <div>
+            <AssistantAvatar size={40} />
+            <div className="chat-dialog__intro">
               <p id={titleId} className="chat-dialog__title">
-                {siteConfig.name} assistant
+                <span translate="no" className="notranslate">{siteConfig.name}</span> <span>assistant</span>
               </p>
               <p className="chat-dialog__note">Automated answers from this website. Please don&apos;t share bank details or documents here.</p>
             </div>
@@ -106,7 +114,10 @@ export function ChatWidget({ whatsappHref }: { whatsappHref: string | null }) {
               <X size={20} aria-hidden="true" />
             </button>
           </div>
-          <div className="chat-log" role="log" aria-live="polite" aria-label="Conversation">
+          <div className="chat-log" role="log" aria-live="polite" aria-labelledby={logLabelId}>
+            <span id={logLabelId} className="visually-hidden">
+              Conversation
+            </span>
             <ol ref={logRef} className="chat-log__list">
             {messages.map((m) =>
               m.from === "user" ? (

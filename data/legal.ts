@@ -68,7 +68,7 @@ export const legalPages: LegalPage[] = [
         id: "cookies",
         heading: "Cookies and analytics",
         paragraphs: [
-          "This website does not currently use advertising or analytics cookies. If analytics are added, this section will be updated and, where required, your consent will be requested first.",
+          "This website does not currently use advertising or analytics cookies. If you choose a language other than English, the page is translated by Google Translate: the page text is sent to Google for translation, and a cookie named googtrans remembers your choice. If analytics are added, this section will be updated and, where required, your consent will be requested first.",
         ],
       },
       {
@@ -148,6 +148,13 @@ export const legalPages: LegalPage[] = [
         heading: "We are not a lender",
         paragraphs: [
           "RG Capital Solution is a loan marketplace and direct selling agent. It is not a bank or a non-banking financial company and does not lend money or take credit decisions.",
+        ],
+      },
+      {
+        id: "translations",
+        heading: "Translations",
+        paragraphs: [
+          "Translations of this website into other languages are made automatically by Google Translate and may contain errors. The English version is the official version. Please check important details in English or with our team before you rely on them.",
         ],
       },
       {

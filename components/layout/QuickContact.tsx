@@ -12,7 +12,10 @@ export function QuickContact() {
     ? `https://wa.me/${digits(whatsapp)}?text=${encodeURIComponent(`Hello ${siteConfig.name}, I have a loan enquiry.`)}`
     : null;
   return (
-    <aside className="quick-contact" aria-label="Quick contact">
+    <aside className="quick-contact" aria-labelledby="quick-contact-label">
+      <span id="quick-contact-label" className="visually-hidden">
+        Quick contact
+      </span>
       <ChatWidget whatsappHref={whatsappHref} />
       {whatsappHref ? (
         <a

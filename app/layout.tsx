@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import type { CSSProperties, ReactNode } from "react";
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
+import { LanguageBar } from "@/components/layout/LanguageBar";
 import { Footer } from "@/components/layout/Footer";
 import { QuickContact } from "@/components/layout/QuickContact";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+        <LanguageBar />
         <Header />
         <main id="main-content" tabIndex={-1}>
           {children}
