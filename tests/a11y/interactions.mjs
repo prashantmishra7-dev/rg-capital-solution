@@ -90,7 +90,8 @@ await check("chat assistant: answers from the site, refuses to quote rates, clos
   await page.keyboard.press("Enter");
   await page.locator(".chat-log", { hasText: "can't quote interest rates" }).waitFor();
   await page.keyboard.press("Escape");
-  assert.equal(await page.locator(".chat-dialog").evaluate((d) => d.open), false);
+  // The window closes after a short animation.
+  await page.waitForFunction(() => !document.querySelector(".chat-dialog")?.open, null, { timeout: 2000 });
   assert.equal(await launcher.evaluate((el) => el === document.activeElement), true, "focus returned");
 });
 
