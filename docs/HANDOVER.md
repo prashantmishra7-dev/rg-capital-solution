@@ -74,6 +74,10 @@ A category appears publicly (header menu, footer, listing, sitemap, contact-form
 
 `data/pages.ts` exports an empty `testimonials` array. Add only genuine testimonials with written consent and `verified: true`; no section renders them yet, by design.
 
+### Chat assistant
+
+The floating chat button (`components/layout/ChatWidget.tsx`) answers from the site's own content using `lib/chat.ts` and the search index. It is rule-based: it never quotes rates or fees, never promises approval, and offers WhatsApp, call and the enquiry form when it has no answer. Nothing typed is sent or stored. Change the suggested questions in `SUGGESTIONS` and fixed replies in `lib/chat.ts`.
+
 ## 4. Homepage carousel and animation
 
 **Header highlight on scroll:** on the homepage the header item for the section in view gets a filled navy pill (scroll spy in `SiteNav`); the section-to-item map is `homeSectionNav` in `data/navigation.ts`. On other pages the pill marks the current page. `aria-current="page"` always marks the real page.

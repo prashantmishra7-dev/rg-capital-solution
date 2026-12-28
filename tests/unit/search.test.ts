@@ -25,3 +25,7 @@ test("falls back to closest matches and says so", () => {
 test("returns nothing for unknown, empty or punctuation-only queries", () => {
   for (const q of ["zzz", "", "  ", "(.*"]) assert.deepEqual(titles(q), []);
 });
+
+test("ignores plain numbers and filler such as 'needed'", () => {
+  assert.deepEqual(titles("which documents are needed for 2 home loans"), ["Home Loan"]);
+});

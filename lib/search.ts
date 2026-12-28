@@ -16,13 +16,14 @@ export interface SearchOutcome {
 }
 
 const STOP_WORDS = new Set(
-  "a an and are be can do does for from get how i if in is it me my need of on or the to want what when which who why will with you your".split(" "),
+  "a about an and any are be can do does for from get how i if in is it know list me my need needed please required require of on or tell the to want what when which who why will with you your".split(" "),
 );
 const words = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 
 function queryTerms(query: string): string[] {
   const all = [...new Set(words(query))];
-  const useful = all.filter((w) => !STOP_WORDS.has(w));
+  // Plain numbers ("10 lakh") rarely appear in page text, so they are not required to match.
+  const useful = all.filter((w) => !STOP_WORDS.has(w) && !/^\d+$/.test(w));
   // "loans" also finds "loan": terms match the start of a word, so dropping a plural "s" is safe.
   return (useful.length ? useful : all).map((w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w));
 }

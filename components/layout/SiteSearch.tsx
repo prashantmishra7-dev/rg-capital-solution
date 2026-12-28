@@ -4,6 +4,7 @@ import { Search, X } from "lucide-react";
 import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { searchEntries, type SearchEntry } from "@/lib/search";
+import { loadSearchIndex } from "@/lib/search-client";
 
 type Index = { status: "idle" | "loading" | "error" } | { status: "ready"; entries: SearchEntry[] };
 
@@ -19,9 +20,7 @@ export function SiteSearch() {
   const load = async () => {
     setIndex({ status: "loading" });
     try {
-      const res = await fetch("/search-index.json");
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      setIndex({ status: "ready", entries: (await res.json()) as SearchEntry[] });
+      setIndex({ status: "ready", entries: await loadSearchIndex() });
     } catch {
       setIndex({ status: "error" });
     }

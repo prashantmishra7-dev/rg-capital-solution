@@ -2,7 +2,7 @@ import type { SearchEntry } from "@/lib/search";
 
 /** General pages offered by the site search. Loans, guides and FAQs are added automatically. */
 export const searchPages: SearchEntry[] = [
-  { type: "Page", title: "EMI Calculator", href: "/emi-calculator", summary: "Estimate your EMI, total interest and total repayment.", keywords: "calculate monthly instalment installment interest rate tenure" },
+  { type: "Page", title: "EMI Calculator", href: "/emi-calculator", summary: "Estimate your EMI, total interest and total repayment.", keywords: "emi calculate monthly instalment installment interest rate tenure amount lakh crore rupees" },
   { type: "Page", title: "Loan Eligibility", href: "/eligibility", summary: "The factors lenders commonly consider, and the documents to prepare.", keywords: "eligible criteria income salary credit score CIBIL documents age" },
   { type: "Page", title: "All Loan Categories", href: "/loans", summary: "Compare the loan categories we can help with.", keywords: "loans types compare list" },
   { type: "Page", title: "How It Works", href: "/how-it-works", summary: "What we do, how enquiries are handled and what the lender decides.", keywords: "process steps marketplace DSA" },

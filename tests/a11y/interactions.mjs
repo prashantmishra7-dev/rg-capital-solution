@@ -78,6 +78,22 @@ await check("site search: finds loans and FAQs, opens the answer, handles no mat
   }
 });
 
+await check("chat assistant: answers from the site, refuses to quote rates, closes with Escape", async () => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const launcher = page.getByRole("button", { name: "Chat with us" });
+  await launcher.click();
+  const input = page.getByLabel("Type your question");
+  assert.equal(await input.evaluate((el) => el === document.activeElement), true, "input focused");
+  await page.getByRole("button", { name: "What loans do you offer?" }).click();
+  await page.locator(".chat-log .chat-link", { hasText: "Home Loan" }).waitFor();
+  await input.fill("home loan interest rate");
+  await page.keyboard.press("Enter");
+  await page.locator(".chat-log", { hasText: "can't quote interest rates" }).waitFor();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator(".chat-dialog").evaluate((d) => d.open), false);
+  assert.equal(await launcher.evaluate((el) => el === document.activeElement), true, "focus returned");
+});
+
 await check("FAQ accordion toggles aria-expanded and reveals the answer", async () => {
   await page.goto(BASE + "/faq", { waitUntil: "networkidle" });
   const btn = page.getByRole("button", { name: "Is RG Capital Solution a bank or a lender?" });

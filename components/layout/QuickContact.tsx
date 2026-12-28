@@ -1,19 +1,23 @@
 import { Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { ChatWidget } from "./ChatWidget";
 
 const digits = (phone: string) => phone.replace(/\D/g, "");
 
-/** Floating WhatsApp button on every screen size, plus a call button on phones and tablets. */
+/** Floating chat and WhatsApp buttons on every screen size, plus a call button on phones and tablets. */
 export function QuickContact() {
   const { whatsapp, phones } = siteConfig.contact;
   const callNumber = phones[0];
-  if (!whatsapp && !callNumber) return null;
+  const whatsappHref = whatsapp
+    ? `https://wa.me/${digits(whatsapp)}?text=${encodeURIComponent(`Hello ${siteConfig.name}, I have a loan enquiry.`)}`
+    : null;
   return (
     <aside className="quick-contact" aria-label="Quick contact">
-      {whatsapp ? (
+      <ChatWidget whatsappHref={whatsappHref} />
+      {whatsappHref ? (
         <a
           className="quick-contact__btn quick-contact__btn--whatsapp"
-          href={`https://wa.me/${digits(whatsapp)}?text=${encodeURIComponent(`Hello ${siteConfig.name}, I have a loan enquiry.`)}`}
+          href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp (opens in a new tab)"
