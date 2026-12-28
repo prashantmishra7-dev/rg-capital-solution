@@ -4,7 +4,7 @@ import { legalPages } from "@/data/legal";
 import { blogRepository } from "@/lib/content/blog";
 import { loanRepository } from "@/lib/content/loans";
 
-const staticRoutes = ["/", "/loans", "/how-it-works", "/about-us", "/eligibility", "/emi-calculator", "/contact-us", "/blog", "/faq"];
+const staticRoutes = ["/", "/loans", "/how-it-works", "/about-us", "/eligibility", "/emi-calculator", "/contact-us", "/reviews", "/blog", "/faq"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [loanSlugs, articles] = await Promise.all([loanRepository.listSlugs(), blogRepository.list()]);

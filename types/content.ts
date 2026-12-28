@@ -242,7 +242,10 @@ export interface Testimonial {
   id: string;
   quote: string;
   name: string;
+  /** Short detail shown under the name, e.g. "Home loan, Vasai". */
   context: string;
+  /** Star rating the customer gave, 1 to 5. Leave out if they did not give one. */
+  rating?: 1 | 2 | 3 | 4 | 5;
   /** Must be true and backed by written consent before publication. */
   verified: boolean;
 }

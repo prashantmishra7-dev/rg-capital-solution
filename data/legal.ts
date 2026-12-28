@@ -36,6 +36,13 @@ export const legalPages: LegalPage[] = [
         list: ["Name", "Email address", "Mobile number", "The loan category you are interested in", "Your message"],
       },
       {
+        id: "reviews",
+        heading: "Customer reviews",
+        paragraphs: [
+          "When you write a review, we receive your rating, your review, your name, your city if you give it, the loan we helped you with and your mobile number. We use your mobile number only to confirm that you are our customer and never publish it. With your permission, we publish your review with your first name, last initial, city, loan and rating. To have your review removed, contact us.",
+        ],
+      },
+      {
         id: "information-we-do-not-collect",
         heading: "Information we do not ask for on this website",
         paragraphs: [

@@ -29,6 +29,7 @@ export const homeSectionNav: { selector: string; href: string | null }[] = [
   { selector: '[aria-labelledby="emi-title"]', href: null },
   { selector: '[aria-labelledby="why-title"]', href: "/about-us" },
   { selector: '[aria-labelledby="resources-title"]', href: "/blog" },
+  { selector: '[aria-labelledby="reviews-title"]', href: null },
   { selector: '[aria-labelledby="faq-title"]', href: "/blog" },
   { selector: ".cta-band", href: "/contact-us" },
   { selector: ".site-footer", href: "/contact-us" },
@@ -56,6 +57,7 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: "About Us", href: "/about-us" },
       { label: "Contact Us", href: "/contact-us" },
+      { label: "Customer Reviews", href: "/reviews" },
       // { label: "Grievance Redressal", href: "/grievance-redressal" },
     ],
   },

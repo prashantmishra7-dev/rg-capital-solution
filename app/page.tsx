@@ -8,6 +8,7 @@ import { LenderStrip } from "@/components/sections/LenderStrip";
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { QuickPicker } from "@/components/sections/QuickPicker";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { TrustSection } from "@/components/sections/TrustSection";
 import { ArrowLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -120,6 +121,8 @@ export default async function HomePage() {
           </div>
         </Section>
       ) : null}
+
+      <TestimonialsSection />
 
       <FaqSection eyebrow={c.faq.eyebrow} title={c.faq.heading} items={faqsById(c.faq.ids)} />
 

@@ -830,3 +830,194 @@ body {
   box-shadow: none !important;
 }
 
+
+/* ---------- Customer reviews ---------- */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review,
+.review figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.review {
+  position: relative;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+/* Decorative quotation mark. */
+.review::before {
+  content: "\201C";
+  position: absolute;
+  top: 2px;
+  right: var(--space-4);
+  color: var(--color-teal-50);
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+.review figure {
+  position: relative;
+  flex: 1;
+  gap: var(--space-3);
+}
+.review__rating {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+}
+.review__star {
+  color: var(--color-border-strong);
+}
+.review__star.is-filled {
+  color: #b45309;
+  fill: currentColor;
+}
+.review__quote {
+  flex: 1;
+  margin: 0;
+}
+.review__quote p {
+  margin: 0;
+  color: var(--color-text);
+  white-space: pre-line;
+}
+.review__by {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+.review__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--color-teal), var(--color-blue));
+  color: #fff;
+  font-weight: 800;
+}
+.review__name {
+  display: block;
+  color: var(--color-navy);
+  font-weight: 700;
+}
+.review__context {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+}
+.reviews__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+.reviews__empty {
+  max-width: 40rem;
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ok .review {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .motion-ok .review:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* Write a review */
+.review-write {
+  display: grid;
+  gap: var(--space-6);
+}
+@media (min-width: 60rem) {
+  .review-write {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+}
+.review-write__intro h2 {
+  margin-top: 0;
+}
+.review-write__intro h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: 1.0625rem;
+}
+.review-write__intro ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--color-text-muted);
+}
+.star-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.star-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.star-input__star {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  color: var(--color-border-strong);
+  cursor: pointer;
+}
+.star-input__star.is-on {
+  color: #b45309;
+}
+.star-input__star.is-on svg {
+  fill: currentColor;
+}
+.star-input__star:has(input:focus-visible) {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 1px;
+}
+.star-input__word {
+  margin-left: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.review-form__count {
+  margin: calc(-1 * var(--space-3)) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-caption);
+  text-align: right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ok .star-input__star {
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+  .motion-ok .star-input__star:hover {
+    transform: scale(1.15);
+  }
+}

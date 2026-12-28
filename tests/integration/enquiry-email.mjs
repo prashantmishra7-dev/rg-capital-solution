@@ -115,6 +115,37 @@ await check("the real form in a browser emails the enquiry to the default compan
   assert.match(mail.raw, /&lt;b&gt;next&lt;\/b&gt;/, "HTML in the message is escaped");
 });
 
+await check("the review form in a browser emails the review with a paste-ready line", async () => {
+  const before = received.length;
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  await page.goto(`${BASE}/reviews`, { waitUntil: "networkidle" });
+  await page.locator("label:has(#review-rating-4)").click();
+  await page.getByLabel(/Your review/).fill("Helpful team, they explained every step of my business loan.");
+  await page.getByLabel(/Your name/).fill("Ravi Kumar");
+  await page.getByLabel(/^City/).fill("Thane");
+  await page.getByLabel(/Loan we helped you with/).selectOption("business-loan");
+  await page.getByLabel(/Mobile number/).fill("98765 43210");
+  await page.getByLabel(/I am a customer/).check();
+  await page.getByRole("button", { name: "Submit review" }).click();
+  await page.getByText("Thank you for your review.").waitFor();
+  assert.match(await page.getByRole("status").textContent(), /Your reference is REV-\d{8}-[0-9A-F]{6}/);
+  await browser.close();
+
+  assert.equal(received.length, before + 1);
+  const raw = received.at(-1).raw.replace(/=\r?\n/g, "");
+  assert.match(raw, /Subject: New review REV-\d{8}-[0-9A-F]{6}: 4 stars from Ravi Kumar/);
+  assert.match(raw, /Mobile \(not published\): 9876543210/);
+  assert.match(raw, /name: "Ravi K\.", context: "Business Loan, Thane", rating: 4, verified: true/);
+});
+
+await check("invalid reviews are rejected with 400 and nothing is sent", async () => {
+  const before = received.length;
+  const r = await fetch(`${BASE}/api/review`, { method: "POST", headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.1.2" }, body: JSON.stringify({ rating: 9, review: "short" }) });
+  assert.equal(r.status, 400);
+  assert.equal(received.length, before);
+});
+
 await check("ENQUIRY_TO_EMAIL overrides the inbox", async () => {
   await stop(server);
   server = await startServer({ SMTP_HOST: "127.0.0.1", SMTP_PORT: String(SMTP_PORT), SMTP_SECURE: "false", ENQUIRY_FROM_EMAIL: "website@example.com", ENQUIRY_TO_EMAIL: "sales@example.org" });

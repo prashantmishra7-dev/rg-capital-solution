@@ -224,5 +224,12 @@ export const aboutContent = {
     "RG Capital Solution operates as a loan marketplace and direct selling agent (DSA). Direct selling agents are usually paid by the lending partner, not the customer. Details of our own arrangements and any customer fees will be published here once confirmed.",
 };
 
-/** Testimonials: none are shown until genuine, consented testimonials exist. */
+/**
+ * Customer reviews, shown on the homepage and the /reviews page.
+ * Customers write them with the form on /reviews; each one arrives by email with a
+ * ready-made line to paste here after you check it. Add only genuine reviews whose
+ * customers agreed to publication, with `verified: true`, and don't change their words.
+ * Newest first. Example:
+ *   { id: "rev-20261228-a1b2c3", quote: "…their words…", name: "Priya S.", context: "Home Loan, Vasai", rating: 5, verified: true },
+ */
 export const testimonials: Testimonial[] = [];

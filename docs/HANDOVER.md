@@ -72,7 +72,7 @@ A category appears publicly (header menu, footer, listing, sitemap, contact-form
 
 ### Testimonials
 
-`data/pages.ts` exports an empty `testimonials` array. Add only genuine testimonials with written consent and `verified: true`; no section renders them yet, by design.
+Customers write reviews on `/reviews` (`components/forms/ReviewForm.tsx`). The form posts to `/api/review`, which emails the review to the enquiry inbox using the same SMTP settings as the contact form; nothing is published automatically. Each email includes the customer's mobile number (never published) so you can confirm they are a customer, and a ready-made line. To publish, paste that line into the `testimonials` array in `data/pages.ts`, newest first, then build and deploy. Published reviews appear on the homepage section "What our customers say" (up to 6, `components/sections/TestimonialsSection.tsx`) and on `/reviews`. Don't edit what customers wrote, and publish critical reviews as well as positive ones, as the reviews page promises. To remove a review, delete its line. No review structured data is added: Google does not show star ratings for reviews a business publishes about itself. To publish reviews automatically later, store them in a database and change `listTestimonials()` in `lib/content/testimonials.ts`.
 
 ### Chat assistant
 
