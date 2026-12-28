@@ -72,7 +72,12 @@ A category appears publicly (header menu, footer, listing, sitemap, contact-form
 
 ### Testimonials
 
-Customers write reviews on `/reviews` (`components/forms/ReviewForm.tsx`). The form posts to `/api/review`, which emails the review to the enquiry inbox using the same SMTP settings as the contact form; nothing is published automatically. Each email includes the customer's mobile number (never published) so you can confirm they are a customer, and a ready-made line. To publish, paste that line into the `testimonials` array in `data/pages.ts`, newest first, then build and deploy. Published reviews appear on the homepage section "What our customers say" (up to 6, `components/sections/TestimonialsSection.tsx`) and on `/reviews`. Don't edit what customers wrote, and publish critical reviews as well as positive ones, as the reviews page promises. To remove a review, delete its line. No review structured data is added: Google does not show star ratings for reviews a business publishes about itself. To publish reviews automatically later, store them in a database and change `listTestimonials()` in `lib/content/testimonials.ts`.
+Customers write reviews on `/reviews` (`components/forms/ReviewForm.tsx`), which posts to `/api/review`. Nothing is published automatically.
+
+- **Google Sheet (main way):** with `REVIEWS_SCRIPT_URL` and `REVIEWS_SCRIPT_TOKEN` set in Vercel, each review is saved as a row in a private Google Sheet through a small Apps Script web app, and the owner gets an email. Ticking **Approved** on a row publishes it: the homepage and `/reviews` load reviews from `/api/reviews`, which re-checks the sheet at most every 5 minutes (`export const revalidate = 300`). The pages themselves stay static (a page-level `revalidate` made a Next.js prefetch request hang). The website only ever receives public fields (rating, review, "Shown as" name, city, loan), never the mobile number or full name. Setup steps and the script: `docs/google-sheet-reviews/`. Code: `lib/review/sheet.ts`.
+- **Fallback:** without those variables, reviews are emailed with the SMTP settings, with a ready-made line to paste into the `testimonials` array in `data/pages.ts`. Reviews in that file are always shown after the sheet's, and are still shown if the sheet can't be reached.
+
+Published reviews appear on the homepage section "What our customers say" (up to 6, `components/sections/TestimonialsSection.tsx`) and on `/reviews`. Only the first name and last initial are shown. Don't edit what customers wrote, and publish critical reviews as well as positive ones, as the reviews page promises. No review structured data is added: Google does not show star ratings for reviews a business publishes about itself.
 
 ### Chat assistant
 

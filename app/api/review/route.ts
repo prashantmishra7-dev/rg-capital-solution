@@ -3,11 +3,14 @@ import { NextResponse, type NextRequest } from "next/server";
 import { loanRepository } from "@/lib/content/loans";
 import { readMailSettings } from "@/lib/enquiry/mail";
 import { sendReviewEmail } from "@/lib/review/mail";
+import { readSheetSettings, saveReviewToSheet } from "@/lib/review/sheet";
 import { reviewSchema } from "@/lib/review/schema";
 
 /**
- * Receives reviews written on /reviews and emails them to the company inbox for checking.
- * Nothing is published automatically: approved reviews are added to data/pages.ts.
+ * Receives reviews written on /reviews. Nothing is published automatically.
+ * - With REVIEWS_SCRIPT_URL and REVIEWS_SCRIPT_TOKEN set, the review is saved as a row in the
+ *   reviews Google Sheet, which emails the team; ticking "Approved" there publishes it.
+ * - Otherwise, with SMTP set, it is emailed with a line to paste into data/pages.ts.
  * Responses: 200 sent, 400 invalid, 413 too large, 429 rate limited,
  * 502 delivery failed, 503 email not configured.
  */
@@ -58,8 +61,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Some details were missing or invalid. Please check the form and try again." }, { status: 400 });
   }
 
-  const settings = readMailSettings();
-  if (!settings) {
+  const sheet = readSheetSettings();
+  const mail = sheet ? null : readMailSettings();
+  if (!sheet && !mail) {
     return NextResponse.json({ status: "not-configured" }, { status: 503 });
   }
 
@@ -67,9 +71,10 @@ export async function POST(request: NextRequest) {
   const loanLabel = category?.name ?? "Other";
   const reference = newReference();
   try {
-    await sendReviewEmail(settings, parsed.data, reference, loanLabel, new Date().toISOString());
+    if (sheet) await saveReviewToSheet(sheet, parsed.data, reference, loanLabel);
+    else if (mail) await sendReviewEmail(mail, parsed.data, reference, loanLabel, new Date().toISOString());
   } catch (error) {
-    console.error("Review email failed", reference, error instanceof Error ? error.message : error);
+    console.error("Review delivery failed", reference, error instanceof Error ? error.message : error);
     return NextResponse.json({ error: "We could not send your review right now. Please try again in a few minutes." }, { status: 502 });
   }
   return NextResponse.json({ reference });

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ReviewForm } from "@/components/forms/ReviewForm";
-import { ReviewList } from "@/components/sections/ReviewList";
+import { ReviewFeed } from "@/components/sections/ReviewFeed";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site";
 import { loanRepository } from "@/lib/content/loans";
-import { listTestimonials } from "@/lib/content/testimonials";
+import { testimonials } from "@/data/pages";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function ReviewsPage() {
-  const [reviews, loans] = await Promise.all([listTestimonials(), loanRepository.listCategories()]);
+  const loans = await loanRepository.listCategories();
   const options = loans.map((l) => ({ value: l.slug, label: l.name }));
   const { contact } = siteConfig;
   const ways = [contact.whatsapp ? `on WhatsApp at ${contact.whatsapp}` : "", contact.email ? `by email to ${contact.email}` : ""].filter(Boolean);
@@ -39,11 +39,7 @@ export default async function ReviewsPage() {
         <h2 id="reviews-list-title" className="visually-hidden">
           Published reviews
         </h2>
-        {reviews.length ? (
-          <ReviewList reviews={reviews} />
-        ) : (
-          <p className="reviews__empty">No reviews have been published yet. Have we helped you? Be the first to share your experience below.</p>
-        )}
+        <ReviewFeed variant="page" initial={testimonials.filter((t) => t.verified)} />
       </Section>
 
       <Section tone="white" labelledBy="write-review">

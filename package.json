@@ -12,7 +12,8 @@
     "test:a11y": "node tests/a11y/run-axe.mjs",
     "check": "npm run lint && npm run typecheck && npm run test:unit && npm run build",
     "test:interactions": "node tests/a11y/interactions.mjs",
-    "test:email": "node tests/integration/enquiry-email.mjs"
+    "test:email": "node tests/integration/enquiry-email.mjs",
+    "test:review-sheet": "node tests/integration/review-sheet.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "5.9.1",
